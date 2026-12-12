@@ -94,14 +94,15 @@ export default function Navbar() {
         )}
       >
         <div className="page-container">
-          <div className="flex h-16 items-center justify-between gap-4">
+          <div className="flex h-16 items-center justify-between gap-3">
             {/* "H" Brand Logo */}
             <Link
               href="/"
               aria-label="Hemanth Madu — Scroll to top"
               onClick={handleLogoClick}
+              className="shrink-0"
             >
-              <span className="flex items-center gap-3 cursor-pointer group">
+              <span className="flex items-center gap-2.5 cursor-pointer group shrink-0">
                 <span className="relative w-10 h-10 rounded-xl bg-chip-dark border border-primary/40 flex items-center justify-center shrink-0 shadow-glow-cyan/20 group-hover:border-primary group-hover:scale-105 transition-all overflow-hidden">
                   <svg viewBox="0 0 512 512" className="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
@@ -114,11 +115,11 @@ export default function Navbar() {
                   </svg>
                   <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 </span>
-                <div className="flex flex-col">
-                  <span className="font-bold text-foreground text-sm tracking-tight font-heading">
+                <div className="flex flex-col shrink-0 whitespace-nowrap">
+                  <span className="font-bold text-foreground text-sm tracking-tight font-heading leading-tight">
                     Hemanth Madu
                   </span>
-                  <span className="font-mono text-[10px] text-muted-foreground hidden sm:block">
+                  <span className="font-mono text-[10px] text-muted-foreground hidden sm:block leading-tight">
                     Embedded Linux &bull; Firmware
                   </span>
                 </div>
@@ -127,7 +128,7 @@ export default function Navbar() {
 
             {/* Desktop Navigation */}
             <nav
-              className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-surface/70 border border-border/80 backdrop-blur-md"
+              className="hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-surface/70 border border-border/80 backdrop-blur-md"
               aria-label="Embedded Engineering Navigation"
             >
               {NAV_ITEMS.map((item) => {
@@ -141,7 +142,7 @@ export default function Navbar() {
                     type="button"
                     onClick={() => handleNavClick(item)}
                     className={cn(
-                      "relative px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-colors cursor-pointer select-none",
+                      "relative px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-colors cursor-pointer select-none whitespace-nowrap",
                       isSelected
                         ? "text-primary font-semibold"
                         : "text-muted-foreground hover:text-foreground"
@@ -161,11 +162,11 @@ export default function Navbar() {
             </nav>
 
             {/* Right Action Icons & Resume */}
-            <div className="hidden lg:flex items-center gap-2.5">
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="btn-icon"
+                className="btn-icon shrink-0"
                 aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
               >
                 {theme === "dark" ? (
@@ -179,7 +180,7 @@ export default function Navbar() {
                 href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline text-xs py-2 px-3.5 font-mono"
+                className="btn-outline text-xs py-2 px-3 font-mono whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5 text-primary" />
                 Resume.pdf
@@ -195,7 +196,7 @@ export default function Navbar() {
                     setLocation("/contact");
                   }
                 }}
-                className="btn-primary text-xs py-2 px-4 font-mono font-semibold"
+                className="btn-primary text-xs py-2 px-3.5 font-mono font-semibold whitespace-nowrap"
               >
                 Connect
                 <ArrowUpRight className="w-3.5 h-3.5" />
