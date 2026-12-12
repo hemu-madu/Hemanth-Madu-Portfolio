@@ -80,7 +80,7 @@ export default function ProjectCard({ project, index }) {
           {/* Core Highlights List (Collapsed/Expanded) */}
           <div className="space-y-2 mb-6">
             <div className="font-mono text-xs font-semibold text-foreground uppercase tracking-wider flex items-center justify-between">
-              <span>Engineering Highlights</span>
+              <span>Key Highlights</span>
               <button
                 type="button"
                 onClick={() => setExpanded(!expanded)}
@@ -133,7 +133,7 @@ export default function ProjectCard({ project, index }) {
               className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-primary hover:underline cursor-pointer"
             >
               <Layers className="w-3.5 h-3.5 shrink-0" />
-              <span>Inspect Architecture Stack</span>
+              <span>View Architecture</span>
             </button>
 
             {project.githubUrl && (
@@ -219,7 +219,7 @@ export default function ProjectCard({ project, index }) {
               {/* Detailed Highlights */}
               <div className="space-y-2 mb-6 pt-4 border-t border-border">
                 <h5 className="font-mono text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                  Verified Implementation Details
+                  Implementation Details
                 </h5>
                 <ul className="grid grid-cols-1 gap-2">
                   {project.highlights.map((h, hIdx) => (
@@ -236,7 +236,7 @@ export default function ProjectCard({ project, index }) {
 
               {/* Footer */}
               <div className="flex items-center justify-between pt-4 border-t border-border text-xs font-mono">
-                <span className="text-muted-foreground">Validated on real hardware</span>
+                <span className="text-muted-foreground">Architecture &amp; Key Highlights</span>
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}

@@ -85,8 +85,8 @@ export default function ContactPage() {
         EMAILJS_PUBLIC_KEY
       );
       toast({
-        title: "Telemetry message sent!",
-        description: "Thank you for reaching out. I'll get back to you within 24 hours.",
+        title: "Message sent!",
+        description: "Thanks for reaching out. I'll get back to you soon.",
       });
       setForm({ name: "", email: "", subject: "", message: "" });
       setErrors({});
@@ -100,7 +100,7 @@ export default function ContactPage() {
         errText.toLowerCase().includes("reconnect");
 
       const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
-        form.subject || "Embedded Systems Inquiry"
+        form.subject || "Portfolio Inquiry"
       )}&body=${encodeURIComponent(
         `Hi Hemanth,\n\n${form.message}\n\nBest regards,\n${form.name}\n${form.email}`
       )}`;
@@ -108,16 +108,13 @@ export default function ContactPage() {
       setFallbackData({
         mailtoUrl,
         isGmailGrantIssue,
-        message: isGmailGrantIssue
-          ? "The EmailJS service requires reconnecting the Gmail account in the EmailJS dashboard. You can deliver your message immediately using the mail client link below."
-          : "Automated transmission temporarily unavailable. Click below to deliver via your email client without losing your message.",
+        message:
+          "Direct form delivery is temporarily unavailable. You can send your message right away using your email client below.",
       });
 
       toast({
-        title: "Transmission failed",
-        description: isGmailGrantIssue
-          ? "EmailJS Gmail grant expired. Use the 1-click mailto option below."
-          : `Direct email: ${personalInfo.email}`,
+        title: "Could not send message",
+        description: `You can email me directly at ${personalInfo.email}`,
         variant: "destructive",
       });
     } finally {
@@ -132,10 +129,10 @@ export default function ContactPage() {
         <div className="mb-12">
           <span className="section-eyebrow">
             <Terminal className="w-3.5 h-3.5" />
-            Communication &bull; TTY
+            Contact
           </span>
           <h1 className="section-title">
-            Contact &amp; <span className="gradient-text-cyan">Inquiries</span>
+            Get in <span className="gradient-text-cyan">Touch</span>
           </h1>
           <div className="w-12 h-1 bg-primary rounded-full mb-4" />
           <p className="section-desc">
@@ -168,7 +165,7 @@ export default function ContactPage() {
               </div>
 
               <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
-                DIRECT CONTACT CHANNELS
+                CONTACT DETAILS
               </h2>
 
               {/* Email */}
@@ -273,9 +270,9 @@ export default function ContactPage() {
                   <Send className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-foreground">Transmit Direct Message</h3>
+                  <h3 className="text-lg font-bold text-foreground">Send a Message</h3>
                   <p className="text-xs text-muted-foreground font-mono">
-                    Direct transmission &bull; 24h response guarantee
+                    Feel free to reach out &mdash; I&apos;ll respond as soon as possible.
                   </p>
                 </div>
               </div>
@@ -292,7 +289,7 @@ export default function ContactPage() {
                       type="text"
                       value={form.name}
                       onChange={handleChange}
-                      placeholder="e.g. Technical Recruiter"
+                      placeholder="Your name"
                       className={`field ${errors.name ? "field-error" : ""}`}
                       aria-invalid={!!errors.name}
                     />
@@ -309,7 +306,7 @@ export default function ContactPage() {
                       type="email"
                       value={form.email}
                       onChange={handleChange}
-                      placeholder="recruiter@company.com"
+                      placeholder="you@example.com"
                       className={`field ${errors.email ? "field-error" : ""}`}
                       aria-invalid={!!errors.email}
                     />
@@ -327,7 +324,7 @@ export default function ContactPage() {
                     type="text"
                     value={form.subject}
                     onChange={handleChange}
-                    placeholder="Embedded Linux / Firmware Role Discussion"
+                    placeholder="What's this about?"
                     className={`field ${errors.subject ? "field-error" : ""}`}
                     aria-invalid={!!errors.subject}
                   />
@@ -344,7 +341,7 @@ export default function ContactPage() {
                     rows={4}
                     value={form.message}
                     onChange={handleChange}
-                    placeholder="Role details, hardware architecture, or interview process..."
+                    placeholder="Write your message here..."
                     className={`field resize-none ${errors.message ? "field-error" : ""}`}
                     aria-invalid={!!errors.message}
                   />
@@ -359,17 +356,17 @@ export default function ContactPage() {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      Transmitting...
+                      Sending...
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      Transmit Message to Hemanth
+                      Send Message
                     </>
                   )}
                 </button>
 
-                {/* Fallback Action when Automated Email Service requires reconnect */}
+                {/* Fallback Action when direct form service is unavailable */}
                 {fallbackData && (
                   <motion.div
                     initial={{ opacity: 0, y: 8 }}
@@ -380,9 +377,7 @@ export default function ContactPage() {
                       <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-semibold text-amber-300">
-                          {fallbackData.isGmailGrantIssue
-                            ? "EmailJS Gmail Session Expired"
-                            : "Transmission Notice"}
+                          Direct Email Fallback
                         </p>
                         <p className="text-[11px] text-amber-200/90 mt-1 leading-relaxed">
                           {fallbackData.message}

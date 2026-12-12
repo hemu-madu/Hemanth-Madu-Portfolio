@@ -113,14 +113,14 @@ export default function HomePage() {
         EMAILJS_PUBLIC_KEY
       );
       toast({
-        title: "Telemetry message sent!",
-        description: "Thank you for reaching out. I'll get back to you within 24 hours.",
+        title: "Message sent!",
+        description: "Thanks for reaching out. I'll get back to you soon.",
       });
       setForm({ name: "", email: "", subject: "", message: "" });
       setErrors({});
       setFallbackData(null);
     } catch (err) {
-      console.error("EmailJS Transmission Error:", err);
+      console.error("EmailJS Error:", err);
       const errText = String(err?.text || err?.message || "");
       const isGmailGrantIssue =
         err?.status === 412 ||
@@ -128,7 +128,7 @@ export default function HomePage() {
         errText.toLowerCase().includes("reconnect");
 
       const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
-        form.subject || "Embedded Systems Inquiry"
+        form.subject || "Portfolio Inquiry"
       )}&body=${encodeURIComponent(
         `Hi Hemanth,\n\n${form.message}\n\nBest regards,\n${form.name}\n${form.email}`
       )}`;
@@ -136,16 +136,13 @@ export default function HomePage() {
       setFallbackData({
         mailtoUrl,
         isGmailGrantIssue,
-        message: isGmailGrantIssue
-          ? "The EmailJS service requires reconnecting the Gmail account in the EmailJS dashboard. You can deliver your message immediately using the mail client link below."
-          : "Automated transmission temporarily unavailable. Click below to deliver via your email client without losing your message.",
+        message:
+          "Direct form delivery is temporarily unavailable. You can send your message right away using your email client below.",
       });
 
       toast({
-        title: "Transmission failed",
-        description: isGmailGrantIssue
-          ? "EmailJS Gmail grant expired. Use the 1-click mailto option below."
-          : `Direct email: ${personalInfo.email}`,
+        title: "Could not send message",
+        description: `You can email me directly at ${personalInfo.email}`,
         variant: "destructive",
       });
     } finally {
@@ -189,7 +186,7 @@ export default function HomePage() {
 
               {/* Name & Title */}
               <div className="flex-1 min-w-0">
-                {/* Telemetry Status Pill */}
+                {/* Status Pill */}
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -197,8 +194,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-primary/30 text-xs font-mono text-muted-foreground mb-3 shadow-sm"
                 >
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-foreground font-semibold">STATUS:</span>
-                  <span>Ready for Embedded Linux &amp; Firmware Roles</span>
+                  <span>Open to Embedded Linux &amp; Firmware Roles</span>
                 </motion.div>
 
                 {/* Candidate Name */}
@@ -321,23 +317,23 @@ export default function HomePage() {
               <div>
                 <span className="section-eyebrow">
                   <Cpu className="w-3.5 h-3.5" />
-                  01 / Engineering Profile
+                  01 / About Me
                 </span>
                 <h2 className="section-title">
-                  Low-Level Firmware &amp; <span className="gradient-text-cyan">Linux Kernel Interfacing</span>
+                  Embedded Firmware &amp; <span className="gradient-text-cyan">Linux Systems</span>
                 </h2>
                 <div className="w-12 h-1 bg-primary rounded-full mb-6" />
               </div>
 
               <div className="space-y-4 text-muted-foreground text-sm sm:text-base leading-relaxed">
                 <p>
-                  I am an Embedded Systems Engineer who works directly with the silicon &mdash; designing bare-metal register-level drivers, configuring FreeRTOS real-time schedulers, and developing Linux character device drivers on Linux Kernel 6.x.
+                  I am an Embedded Systems Engineer who enjoys working close to the hardware &mdash; writing bare-metal register-level drivers, configuring FreeRTOS tasks, and building Linux character device drivers on Kernel 6.x.
                 </p>
                 <p>
-                  My practical experience spans ARM Cortex-M4 (STM32L476RG, STM32F411RE), ARM7 (LPC2148), and ESP32 microcontrollers. I implement peripheral communication drivers across UART, SPI, I2C, CAN, ADC, and GPIO, utilizing hardware interrupts (EXTI) and Direct Memory Access (DMA) to eliminate polling bottlenecks.
+                  My hands-on work covers STM32 (STM32L476RG, STM32F411RE), LPC2148, and ESP32 platforms. I write peripheral drivers for UART, SPI, I2C, ADC, and GPIO, using interrupts (EXTI) and DMA to reduce CPU overhead.
                 </p>
                 <p>
-                  On the Linux side, I focus on the transition between Kernel Space and User Space &mdash; compiling custom kernels with tailored <code className="font-mono text-primary text-xs bg-surface px-1 py-0.5 rounded border border-border">menuconfig</code> profiles, developing loadable kernel modules (LKMs), implementing <code className="font-mono text-primary text-xs bg-surface px-1 py-0.5 rounded border border-border">file_operations</code> dispatch tables, dynamic device number allocation, and sysfs/udev node creation.
+                  On the Linux side, I work across kernel space and user space &mdash; building custom kernels with <code className="font-mono text-primary text-xs bg-surface px-1 py-0.5 rounded border border-border">menuconfig</code>, writing loadable kernel modules (LKMs), implementing <code className="font-mono text-primary text-xs bg-surface px-1 py-0.5 rounded border border-border">file_operations</code>, dynamic major/minor allocation, and sysfs/udev device nodes.
                 </p>
               </div>
 
@@ -389,10 +385,10 @@ export default function HomePage() {
               <div className="hw-card p-6 space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-border">
                   <span className="font-mono text-xs font-bold text-foreground uppercase tracking-wider">
-                    TARGET SPECIFICATIONS
+                    AT A GLANCE
                   </span>
                   <span className="font-mono text-[10px] text-emerald-500 font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30">
-                    REAL SILICON TESTED
+                    STM32 &bull; LINUX
                   </span>
                 </div>
 
@@ -415,7 +411,7 @@ export default function HomePage() {
                   </div>
                   <div className="p-3 rounded-xl bg-surface border border-border flex items-center justify-between">
                     <span className="text-muted-foreground">Bus Protocols:</span>
-                    <span className="text-foreground font-semibold">I2C, SPI, UART, CAN</span>
+                    <span className="text-foreground font-semibold">I2C, SPI, UART</span>
                   </div>
                 </div>
 
@@ -427,7 +423,7 @@ export default function HomePage() {
                     className="btn-primary w-full justify-center font-mono text-xs py-2.5"
                   >
                     <Download className="w-4 h-4" />
-                    Download Full Embedded Resume
+                    Download Resume
                   </a>
                 </div>
               </div>
@@ -443,14 +439,14 @@ export default function HomePage() {
             <div>
               <span className="section-eyebrow">
                 <Layers className="w-3.5 h-3.5" />
-                02 / System Engineering
+                02 / Architecture
               </span>
               <h2 className="section-title mb-0">
                 Hardware &amp; Driver <span className="gradient-text-cyan">Architecture</span>
               </h2>
             </div>
             <p className="font-mono text-xs text-muted-foreground max-w-sm">
-              Explore the control flow, memory boundaries, and interrupt handling across the systems I develop.
+              A closer look at how user space, kernel drivers, RTOS tasks, and hardware registers interact across my projects.
             </p>
           </div>
 
@@ -464,18 +460,18 @@ export default function HomePage() {
           <div className="mb-12">
             <span className="section-eyebrow">
               <Terminal className="w-3.5 h-3.5" />
-              03 / Technical Competencies
+              03 / Technical Skills
             </span>
             <h2 className="section-title">
-              Embedded <span className="gradient-text-cyan">Skill Taxonomy</span>
+              Skills &amp; <span className="gradient-text-cyan">Tools</span>
             </h2>
             <div className="w-12 h-1 bg-primary rounded-full mb-4" />
             <p className="section-desc">
-              Organized directly from my practical engineering background &mdash; without arbitrary percentage bars.
+              Platforms, languages, and debugging tools I work with across firmware and Embedded Linux.
             </p>
           </div>
 
-          {/* 9-Domain Grid */}
+          {/* Skills Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {skillCategories.map((category, idx) => (
               <motion.div
@@ -521,14 +517,14 @@ export default function HomePage() {
           <div className="mb-12">
             <span className="section-eyebrow">
               <Activity className="w-3.5 h-3.5" />
-              04 / Employment History
+              04 / Experience
             </span>
             <h2 className="section-title">
               Professional <span className="gradient-text-cyan">Experience</span>
             </h2>
             <div className="w-12 h-1 bg-primary rounded-full mb-4" />
             <p className="section-desc">
-              Direct embedded systems engineering employment documented from my resume.
+              Hands-on firmware, peripheral driver, and RTOS engineering experience.
             </p>
           </div>
 
@@ -563,8 +559,8 @@ export default function HomePage() {
                   </div>
 
                   <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 font-mono text-xs self-start">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    Verified Experience
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    Embedded Firmware
                   </div>
                 </div>
 
@@ -626,14 +622,14 @@ export default function HomePage() {
             <div>
               <span className="section-eyebrow">
                 <HardDrive className="w-3.5 h-3.5" />
-                05 / Featured Embedded Projects
+                05 / Projects
               </span>
               <h2 className="section-title mb-0">
-                Engineering <span className="gradient-text-cyan">Project Showcase</span>
+                Featured <span className="gradient-text-cyan">Projects</span>
               </h2>
             </div>
             <p className="font-mono text-xs text-muted-foreground max-w-sm">
-              Documented embedded engineering projects spanning Linux device drivers, FreeRTOS surveillance firmware, and bare-metal STM32 register-level drivers.
+              Selected projects across Linux device drivers, FreeRTOS surveillance firmware, and bare-metal STM32 drivers.
             </p>
           </div>
 
@@ -706,7 +702,7 @@ export default function HomePage() {
               <div>
                 <span className="section-eyebrow">
                   <GraduationCap className="w-3.5 h-3.5" />
-                  06 / Academic Foundations
+                  06 / Education
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
                   Education
@@ -815,7 +811,7 @@ export default function HomePage() {
                 <div className="flex items-center gap-2 mb-4">
                   <Award className="w-4 h-4 text-primary" />
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
-                    Documented Certifications
+                    Certifications
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -853,10 +849,10 @@ export default function HomePage() {
           <div className="mb-12 text-center max-w-2xl mx-auto">
             <span className="section-eyebrow justify-center">
               <Mail className="w-3.5 h-3.5" />
-              08 / Communication &bull; TTY
+              08 / Contact
             </span>
             <h2 className="section-title">
-              Let&apos;s Build <span className="gradient-text-cyan">Reliable Systems</span>
+              Get in <span className="gradient-text-cyan">Touch</span>
             </h2>
             <div className="w-12 h-1 bg-primary rounded-full mx-auto mb-4" />
             <p className="section-desc mx-auto">
@@ -889,7 +885,7 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
-                  DIRECT CHANNELS
+                  CONTACT DETAILS
                 </h3>
 
                 {/* Email with copy */}
@@ -994,9 +990,9 @@ export default function HomePage() {
                     <Send className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-foreground">Send Message</h3>
+                    <h3 className="text-lg font-bold text-foreground">Send a Message</h3>
                     <p className="text-xs text-muted-foreground font-mono">
-                      Direct transmission &bull; 24h response guarantee
+                      Feel free to reach out &mdash; I&apos;ll respond as soon as possible.
                     </p>
                   </div>
                 </div>
@@ -1013,7 +1009,7 @@ export default function HomePage() {
                         type="text"
                         value={form.name}
                         onChange={handleChange}
-                        placeholder="e.g. Engineering Recruiter"
+                        placeholder="Your name"
                         className={`field ${errors.name ? "field-error" : ""}`}
                         aria-invalid={!!errors.name}
                       />
@@ -1030,7 +1026,7 @@ export default function HomePage() {
                         type="email"
                         value={form.email}
                         onChange={handleChange}
-                        placeholder="recruiter@company.com"
+                        placeholder="you@example.com"
                         className={`field ${errors.email ? "field-error" : ""}`}
                         aria-invalid={!!errors.email}
                       />
@@ -1048,7 +1044,7 @@ export default function HomePage() {
                       type="text"
                       value={form.subject}
                       onChange={handleChange}
-                      placeholder="Embedded Linux / Firmware Role Discussion"
+                      placeholder="What's this about?"
                       className={`field ${errors.subject ? "field-error" : ""}`}
                       aria-invalid={!!errors.subject}
                     />
@@ -1065,7 +1061,7 @@ export default function HomePage() {
                       rows={4}
                       value={form.message}
                       onChange={handleChange}
-                      placeholder="Details regarding your team, technology stack, or interview process..."
+                      placeholder="Write your message here..."
                       className={`field resize-none ${errors.message ? "field-error" : ""}`}
                       aria-invalid={!!errors.message}
                     />
@@ -1080,17 +1076,17 @@ export default function HomePage() {
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        Transmitting...
+                        Sending...
                       </>
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        Transmit Message to Hemanth
+                        Send Message
                       </>
                     )}
                   </button>
 
-                  {/* Fallback Action when Automated Email Service requires reconnect */}
+                  {/* Fallback Action when direct form service is unavailable */}
                   {fallbackData && (
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
@@ -1101,9 +1097,7 @@ export default function HomePage() {
                         <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                         <div>
                           <p className="font-semibold text-amber-300">
-                            {fallbackData.isGmailGrantIssue
-                              ? "EmailJS Gmail Session Expired"
-                              : "Transmission Notice"}
+                            Direct Email Fallback
                           </p>
                           <p className="text-[11px] text-amber-200/90 mt-1 leading-relaxed">
                             {fallbackData.message}

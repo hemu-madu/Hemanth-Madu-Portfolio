@@ -131,7 +131,6 @@ export const skillCategories = [
       { name: "UART / USART", icon: null },
       { name: "SPI", icon: null },
       { name: "I2C", icon: null },
-      { name: "CAN", icon: null },
       { name: "GPIO Interfacing", icon: null },
     ],
   },
@@ -191,30 +190,8 @@ export const skillCategories = [
   },
 ];
 
-// Flat lists for backwards compatibility
-export const technicalSkills = [
-  { name: "Embedded C", percentage: 92 },
-  { name: "Linux Kernel & Device Drivers", percentage: 88 },
-  { name: "STM32 & Bare-Metal Firmware", percentage: 90 },
-  { name: "FreeRTOS & RTOS Multitasking", percentage: 88 },
-  { name: "UART / SPI / I2C / CAN Protocols", percentage: 90 },
-  { name: "DMA & Interrupt-Driven Architecture", percentage: 85 },
-  { name: "LPC2148 & ESP32 Platforms", percentage: 85 },
-  { name: "Kernel Compilation & Cross-Toolchains", percentage: 82 },
-  { name: "Debugging (dmesg, printk, RealTerm, GDB)", percentage: 88 },
-  { name: "Python & Automation", percentage: 85 },
-];
-
-export const designSkills = [
-  { name: "ACM Student Chapter Leadership", percentage: 95 },
-  { name: "Hardware-Software Integration", percentage: 92 },
-  { name: "Problem-Solving & Debugging", percentage: 90 },
-  { name: "Register-Level Architecture", percentage: 90 },
-  { name: "Team Collaboration & Mentorship", percentage: 88 },
-];
-
 // =====================
-// PROFESSIONAL EXPERIENCE (Exact from Resume)
+// PROFESSIONAL EXPERIENCE (From Resume)
 // =====================
 export const experience = [
   {
@@ -230,7 +207,7 @@ export const experience = [
       "Developed low-level peripheral drivers and application-level firmware for STM32 and LPC2148 platforms using Embedded C, implementing DMA and interrupt-driven communication, FreeRTOS multitasking, and structured hardware validation.",
     responsibilities: [
       "Developed low-level peripheral drivers and application-level firmware for STM32 and LPC2148 platforms using Embedded C.",
-      "Configured and validated microcontroller peripherals including UART, SPI, I2C, CAN, ADC, and GPIO via register-level programming and HAL.",
+      "Configured and validated microcontroller peripherals including UART, SPI, I2C, ADC, and GPIO via register-level programming and HAL.",
       "Implemented DMA-based and interrupt-driven communication mechanisms, reducing CPU overhead and improving data throughput.",
       "Designed and integrated FreeRTOS-based multitasking applications with task scheduling, queue management, and synchronization primitives (mutexes, semaphores).",
       "Performed hardware-software integration, system clock configuration, and peripheral timing verification for reliable embedded operation.",
@@ -245,7 +222,6 @@ export const experience = [
       "UART",
       "SPI",
       "I2C",
-      "CAN",
       "ADC",
       "GPIO",
       "DMA",
@@ -261,11 +237,8 @@ export const experience = [
   },
 ];
 
-// Backward-compatible alias
-export const internships = experience;
-
 // =====================
-// PROJECTS (Exact 3 Projects from Resume)
+// PROJECTS (From Resume)
 // =====================
 export const projects = [
   // 1. Linux Device Driver Development and Custom Kernel Compilation
@@ -411,7 +384,7 @@ export const architectureModels = [
     title: "Linux Character Device Driver Stack",
     subtitle: "User-to-Hardware Control Flow in Linux 6.8",
     description:
-      "Illustrates how user applications transition across the system call interface into the Virtual File System (VFS), through file_operations dispatch tables, and down to memory-mapped peripheral registers.",
+      "Shows how a user-space C application interacts with a character device driver across system calls, VFS dispatch, and kernel memory boundaries.",
     nodes: [
       {
         layer: "User Space",
@@ -455,9 +428,9 @@ export const architectureModels = [
   {
     id: "freertos-stack",
     title: "FreeRTOS Preemptive Multi-Task Architecture",
-    subtitle: "Deterministic Sensor Surveillance Firmware (STM32L476RG)",
+    subtitle: "Multi-Sensor Surveillance Firmware (STM32L476RG)",
     description:
-      "Details the relationship between asynchronous hardware interrupts (EXTI), priority-preempted FreeRTOS tasks, thread-safe synchronization (semaphores, mutexes), and external communication peripherals.",
+      "Maps how external motion interrupts (EXTI) wake high-priority FreeRTOS tasks and share I2C/SPI peripherals safely via mutexes and queues.",
     nodes: [
       {
         layer: "Hardware Interrupts (ISRs)",
@@ -500,9 +473,9 @@ export const architectureModels = [
   {
     id: "baremetal-bus",
     title: "STM32 ARM Cortex-M Bus & Driver Architecture",
-    subtitle: "Direct Register-Level Peripheral Interaction (Bare-Metal)",
+    subtitle: "Register-Level Peripheral Access (Bare-Metal)",
     description:
-      "Maps the ARM Cortex-M memory-mapped I/O structure, showcasing direct register access across AHB/APB buses without HAL overhead.",
+      "Outlines direct register-level peripheral configuration across AHB and APB buses for GPIO, SPI, and UART without HAL overhead.",
     nodes: [
       {
         layer: "ARM Cortex-M Core",
@@ -562,8 +535,8 @@ export const education = [
     logoAlt: "PACE Institute of Technology and Sciences",
     highlights: [
       "Bachelor of Technology (B.Tech) in Computer Science and Engineering with CGPA: 8.63 / 10, graduated May 2025.",
-      "Comprehensive foundation in Operating Systems, Computer Architecture, Data Structures, Algorithms, and Real-Time Systems.",
-      "Elected Chair of the ACM Student Chapter, organizing workshops on C programming, embedded concepts, and technical competitions.",
+      "Core coursework in Operating Systems, Computer Architecture, Data Structures, Algorithms, Computer Networks, and DBMS.",
+      "Elected Chair of the ACM Student Chapter, organizing workshops on C programming, data structures, core CS concepts, and technical competitions.",
     ],
   },
   {

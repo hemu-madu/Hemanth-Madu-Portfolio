@@ -20,14 +20,14 @@ export default function ProjectsPage() {
         <div className="mb-8">
           <span className="section-eyebrow">
             <HardDrive className="w-3.5 h-3.5" />
-            Verified Hardware &amp; Software Engineering
+            Featured Work
           </span>
           <h1 className="section-title">
-            Project <span className="gradient-text-cyan">Showcase</span>
+            Featured <span className="gradient-text-cyan">Projects</span>
           </h1>
           <div className="w-12 h-1 bg-primary rounded-full mb-4" />
           <p className="section-desc">
-            Documented embedded engineering projects spanning Linux device drivers, FreeRTOS surveillance firmware, and bare-metal STM32 register-level drivers.
+            Selected projects across Linux device drivers, FreeRTOS surveillance firmware, and bare-metal STM32 drivers.
           </p>
         </div>
 

@@ -41,7 +41,7 @@ export default function AboutPage() {
           <div className="flex-1 text-center sm:text-left">
             <span className="section-eyebrow">
               <Cpu className="w-3.5 h-3.5" />
-              01 / Engineering Profile
+              01 / About Me
             </span>
             <h1 className="section-title">
               About <span className="gradient-text-cyan">Hemanth Madu</span>
@@ -56,16 +56,16 @@ export default function AboutPage() {
           <div className="lg:col-span-7 space-y-4 text-muted-foreground text-sm sm:text-base leading-relaxed">
             <div className="hw-card p-6 sm:p-8 space-y-4">
               <h2 className="text-xl font-bold text-foreground">
-                Embedded Systems &amp; Low-Level Software Development
+                Embedded Systems &amp; Firmware Development
               </h2>
               <p>
-                As an Embedded Systems Engineer, my passion lies in writing robust code that interfaces with real silicon. I develop bare-metal and RTOS-based firmware for ARM Cortex-M (STM32) and ARM7 (LPC2148) platforms, writing modular register-level peripheral drivers for UART, SPI, I2C, CAN, and ADC.
+                As an Embedded Systems Engineer, I enjoy writing reliable code that interacts closely with hardware. I build bare-metal and RTOS-based firmware for ARM Cortex-M (STM32) and ARM7 (LPC2148) platforms, including modular register-level peripheral drivers for UART, SPI, I2C, and ADC.
               </p>
               <p>
-                In the Embedded Linux realm, I bridge the gap between kernel space and user space. I have experience compiling custom Linux 6.x kernels, writing loadable kernel modules (LKMs), character device drivers, and configuring dynamic major/minor number allocations with udev-compatible sysfs classes.
+                In Embedded Linux, I work across kernel space and user space &mdash; compiling custom Linux 6.x kernels, writing loadable kernel modules (LKMs) and character device drivers, and setting up dynamic major/minor allocation with udev-compatible sysfs device nodes.
               </p>
               <p>
-                I prioritize deterministic execution, thread safety through FreeRTOS queues/mutexes/semaphores, and asynchronous interrupt/DMA-driven I/O to maximize system throughput while keeping power consumption minimal.
+                I focus on predictable real-time behavior, safe multitasking using FreeRTOS queues, mutexes, and semaphores, and interrupt- or DMA-driven I/O to keep CPU overhead low.
               </p>
             </div>
           </div>
@@ -73,8 +73,8 @@ export default function AboutPage() {
           <div className="lg:col-span-5 space-y-4">
             <div className="hw-card p-6 space-y-3 font-mono text-xs">
               <div className="flex items-center justify-between pb-3 border-b border-border">
-                <span className="font-bold text-foreground">TECHNICAL ATTRIBUTES</span>
-                <span className="text-primary text-[11px]">HARDWARE &bull; LINUX</span>
+                <span className="font-bold text-foreground">AT A GLANCE</span>
+                <span className="text-primary text-[11px]">EMBEDDED &bull; LINUX</span>
               </div>
               <div className="p-3 rounded-xl bg-surface border border-border flex items-center justify-between">
                 <span className="text-muted-foreground">Platforms:</span>
@@ -114,7 +114,7 @@ export default function AboutPage() {
             <div>
               <span className="section-eyebrow">
                 <GraduationCap className="w-3.5 h-3.5" />
-                02 / Academic Qualifications
+                02 / Education
               </span>
               <h2 className="text-2xl font-bold text-foreground">Education</h2>
             </div>
@@ -216,7 +216,7 @@ export default function AboutPage() {
               <div className="flex items-center gap-2 mb-4">
                 <Award className="w-4 h-4 text-primary" />
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
-                  Documented Certifications
+                  Certifications
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -13,14 +13,14 @@ export default function ExperiencePage() {
         <div className="mb-12">
           <span className="section-eyebrow">
             <Activity className="w-3.5 h-3.5" />
-            Employment History
+            Work Experience
           </span>
           <h1 className="section-title">
             Professional <span className="gradient-text-cyan">Experience</span>
           </h1>
           <div className="w-12 h-1 bg-primary rounded-full mb-4" />
           <p className="section-desc">
-            Direct embedded systems engineering employment documented from my resume.
+            Hands-on firmware, peripheral driver, and RTOS engineering experience.
           </p>
         </div>
 
@@ -55,8 +55,8 @@ export default function ExperiencePage() {
                 </div>
 
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 font-mono text-xs self-start">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  Verified Experience
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  Embedded Firmware
                 </div>
               </div>
 
@@ -112,9 +112,9 @@ export default function ExperiencePage() {
         {/* Action Strip */}
         <div className="hw-card p-6 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto">
           <div>
-            <h3 className="text-base font-bold text-foreground">Verified Resume Available</h3>
+            <h3 className="text-base font-bold text-foreground">Download Resume</h3>
             <p className="text-xs text-muted-foreground font-mono mt-0.5">
-              Review full employment history and institutional references in PDF format.
+              View my complete experience, technical skills, and education in PDF format.
             </p>
           </div>
           <a

@@ -56,6 +56,17 @@ export default function Navbar() {
   const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
   const resumeUrl = getAssetPath("Hemanth_Madu_Resume.pdf");
 
+  const handleLogoClick = (e) => {
+    setMobileOpen(false);
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    if (location === "/" || location === "") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const handleNavClick = (item) => {
     setMobileOpen(false);
     if (location === "/" || location === "") {
@@ -84,8 +95,12 @@ export default function Navbar() {
       >
         <div className="page-container">
           <div className="flex h-16 items-center justify-between gap-4">
-            {/* "H" Brand Logo (like tab title) */}
-            <Link href="/" aria-label="Hemanth Madu — Embedded Systems Engineer">
+            {/* "H" Brand Logo */}
+            <Link
+              href="/"
+              aria-label="Hemanth Madu — Scroll to top"
+              onClick={handleLogoClick}
+            >
               <span className="flex items-center gap-3 cursor-pointer group">
                 <span className="relative w-10 h-10 rounded-xl bg-chip-dark border border-primary/40 flex items-center justify-center shrink-0 shadow-glow-cyan/20 group-hover:border-primary group-hover:scale-105 transition-all overflow-hidden">
                   <svg viewBox="0 0 512 512" className="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -100,14 +115,9 @@ export default function Navbar() {
                   <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 </span>
                 <div className="flex flex-col">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-bold text-foreground text-sm tracking-tight font-heading">
-                      Hemanth Madu
-                    </span>
-                    <span className="font-mono text-[10px] text-primary/90 hidden sm:inline px-1 py-0.2 rounded bg-primary/10 border border-primary/20">
-                      sys_init()
-                    </span>
-                  </div>
+                  <span className="font-bold text-foreground text-sm tracking-tight font-heading">
+                    Hemanth Madu
+                  </span>
                   <span className="font-mono text-[10px] text-muted-foreground hidden sm:block">
                     Embedded Linux &bull; Firmware
                   </span>
@@ -245,7 +255,7 @@ export default function Navbar() {
                   <div className="flex items-center gap-2">
                     <Terminal className="w-4 h-4 text-primary" />
                     <span className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Navigation &bull; Target
+                      Navigation
                     </span>
                   </div>
                   <button
@@ -259,7 +269,8 @@ export default function Navbar() {
                 </div>
 
                 {/* Mobile Drawer Brand Badge with "H" Logo */}
-                <div className="flex items-center gap-3 p-3 rounded-2xl bg-surface border border-border mb-5">
+                <Link href="/" onClick={handleLogoClick}>
+                  <div className="flex items-center gap-3 p-3 rounded-2xl bg-surface border border-border mb-5 cursor-pointer hover:border-primary/40 transition-colors">
                   <div className="w-11 h-11 rounded-xl bg-chip-dark border border-primary/40 flex items-center justify-center shrink-0 shadow-sm">
                     <svg viewBox="0 0 512 512" className="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <defs>
@@ -280,6 +291,7 @@ export default function Navbar() {
                     </div>
                   </div>
                 </div>
+                </Link>
 
                 <nav className="flex flex-col gap-1.5">
                   {NAV_ITEMS.map((item) => (

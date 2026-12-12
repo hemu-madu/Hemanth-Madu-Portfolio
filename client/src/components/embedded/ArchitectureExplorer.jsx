@@ -97,7 +97,7 @@ export default function ArchitectureExplorer() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-border">
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="register-badge">ARCH_SPEC // v6.x</span>
+                  <span className="register-badge">System Overview</span>
                   <span className="font-mono text-xs text-primary font-semibold">
                     {currentModel.subtitle}
                   </span>
@@ -162,16 +162,14 @@ export default function ArchitectureExplorer() {
               ))}
             </div>
 
-            {/* Hardware Execution Note */}
+            {/* Architecture Summary Note */}
             <div className="mt-8 pt-4 border-t border-border flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                <span>Deterministic Execution &bull; Zero Polling Overhead</span>
+                <span>Layered Hardware &amp; Software Control Flow</span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-[11px]">ARM ABI Compliant</span>
-                <span className="text-border">|</span>
-                <span className="text-[11px] text-primary">MISRA C Aligned</span>
+                <span className="text-[11px] text-primary">STM32 &bull; ARM &bull; Linux 6.x</span>
               </div>
             </div>
           </div>

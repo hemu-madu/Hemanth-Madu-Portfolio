@@ -1,15 +1,15 @@
-import { Link } from "wouter";
-import { Github, Linkedin, Mail, ArrowUpRight, Cpu, Terminal, ShieldCheck } from "lucide-react";
+import { Link, useLocation } from "wouter";
+import { Github, Linkedin, Mail, ArrowUpRight, Terminal } from "lucide-react";
 import { personalInfo, getAssetPath } from "@/lib/data";
 
 const quickLinks = [
-  { href: "#about", label: "About Overview" },
-  { href: "#skills", label: "9-Domain Technical Stack" },
-  { href: "#experience", label: "Bitsilica Experience" },
-  { href: "#projects", label: "Embedded Linux & RTOS Projects" },
-  { href: "#architecture", label: "Hardware & Driver Architecture" },
-  { href: "#education", label: "Education & ACM Leadership" },
-  { href: "#contact", label: "Contact & Terminal" },
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Technical Skills" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#architecture", label: "Architecture" },
+  { href: "#education", label: "Education & Leadership" },
+  { href: "#contact", label: "Contact" },
 ];
 
 const socialLinks = [
@@ -19,8 +19,19 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const [location] = useLocation();
   const year = new Date().getFullYear();
   const resumeUrl = getAssetPath("Hemanth_Madu_Resume.pdf");
+
+  const handleLogoClick = (e) => {
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    if (location === "/" || location === "") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <footer className="border-t border-border/80 bg-surface/60 relative overflow-hidden">
@@ -31,7 +42,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
           {/* Engineering Identity */}
           <div className="md:col-span-5 space-y-4">
-            <Link href="/">
+            <Link href="/" onClick={handleLogoClick} aria-label="Hemanth Madu — Back to top">
               <span className="inline-flex items-center gap-3 cursor-pointer group">
                 <span className="w-10 h-10 rounded-xl bg-chip-dark border border-primary/40 flex items-center justify-center shrink-0 shadow-sm">
                   <svg viewBox="0 0 512 512" className="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -51,7 +62,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-              Embedded Systems Engineer specializing in low-level firmware, FreeRTOS multi-tasking, Linux Device Drivers, and Linux Kernel space integration.
+              Embedded Systems Engineer focused on bare-metal firmware, FreeRTOS applications, and Linux kernel &amp; device driver development.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-2 pt-2">
@@ -66,11 +77,10 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Architecture / Quick Nav */}
+          {/* Quick Nav */}
           <div className="md:col-span-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary mb-4 flex items-center gap-2">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Technical Navigation
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary mb-4">
+              Quick Navigation
             </p>
             <ul className="grid grid-cols-1 gap-2.5">
               {quickLinks.map(({ href, label }) => (
@@ -87,10 +97,10 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Direct Communication & Resume */}
+          {/* Direct Contact & Resume */}
           <div className="md:col-span-3 space-y-4">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary mb-4">
-              Direct Contact
+              Connect
             </p>
             <ul className="space-y-3 font-mono text-xs">
               {socialLinks.map(({ href, icon: Icon, label }) => (
@@ -132,19 +142,17 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Hardware Telemetry Bar */}
+        {/* Bottom Bar */}
         <div className="border-t border-border/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-muted-foreground">
           <div className="flex items-center gap-2">
-            <span>&copy; {year} Hemanth Madu.</span>
-            <span className="text-primary/40">&bull;</span>
-            <span>All rights reserved.</span>
+            <span>&copy; {year} Hemanth Madu</span>
           </div>
           <div className="flex items-center gap-2 text-[11px] text-muted-foreground/80">
-            <span>RAM: 0x20000000</span>
-            <span className="text-border">|</span>
-            <span>FLASH: 0x08000000</span>
-            <span className="text-border">|</span>
-            <span className="text-primary">Built for Embedded Systems</span>
+            <span>Embedded Systems</span>
+            <span className="text-border">&bull;</span>
+            <span>Embedded Linux</span>
+            <span className="text-border">&bull;</span>
+            <span className="text-primary">Firmware</span>
           </div>
         </div>
       </div>

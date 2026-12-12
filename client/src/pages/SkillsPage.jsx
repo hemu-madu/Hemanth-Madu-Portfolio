@@ -40,18 +40,18 @@ export default function SkillsPage() {
         <div className="mb-12">
           <span className="section-eyebrow">
             <Terminal className="w-3.5 h-3.5" />
-            Technical Competencies
+            Technical Skills
           </span>
           <h1 className="section-title">
-            Embedded Systems &amp; <span className="gradient-text-cyan">Linux Stack</span>
+            Skills &amp; <span className="gradient-text-cyan">Tools</span>
           </h1>
           <div className="w-12 h-1 bg-primary rounded-full mb-4" />
           <p className="section-desc">
-            Directly derived from hands-on firmware and Linux driver engineering &mdash; without arbitrary proficiency percentages.
+            Platforms, languages, and debugging tools I work with across firmware and Embedded Linux.
           </p>
         </div>
 
-        {/* 9-Domain Grid */}
+        {/* Skills Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {skillCategories.map((category, idx) => {
             const Icon = iconMap[category.icon] || Cpu;
