@@ -8,9 +8,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["'Plus Jakarta Sans'", "Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
-        heading: ["'Outfit'", "'Plus Jakarta Sans'", "sans-serif"],
-        mono: ["'JetBrains Mono'", "'SF Mono'", "'Fira Code'", "Consolas", "monospace"],
+        sans: ["'IBM Plex Sans'", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        heading: ["'Space Grotesk'", "'IBM Plex Sans'", "sans-serif"],
+        mono: ["'IBM Plex Mono'", "'SF Mono'", "Consolas", "monospace"],
       },
       colors: {
         background: "hsl(var(--background))",
