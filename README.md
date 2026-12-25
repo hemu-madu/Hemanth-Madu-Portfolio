@@ -1,29 +1,31 @@
-# Hemanth Madu — Embedded Systems Engineering Portfolio
+# Hemanth Madu — Portfolio
 
-[![Live Portfolio](https://img.shields.io/badge/Live%20Portfolio-hemu--madu.github.io-3b82f6?style=for-the-badge&logo=github)](https://hemu-madu.github.io/Hemanth-Madu-Portfolio/)
+**Live site:** [https://hemu-madu.github.io/Hemanth-Madu-Portfolio/](https://hemu-madu.github.io/Hemanth-Madu-Portfolio/)
 
-Personal engineering portfolio for **Hemanth Madu**, focused on Embedded Systems, Embedded Linux, Linux Device Drivers, FreeRTOS, and bare-metal microcontroller firmware.
+This repository holds the source code for my personal portfolio. I built it to share my work in embedded systems—mostly bare-metal and FreeRTOS firmware on STM32, LPC2148, and ESP32 boards, along with Embedded Linux and character device driver development.
 
-## Live Link
+## What is on the site
 
-**[https://hemu-madu.github.io/Hemanth-Madu-Portfolio/](https://hemu-madu.github.io/Hemanth-Madu-Portfolio/)**
+- **About** — A short overview of what I work on, my core platforms, and a downloadable PDF copy of my resume.
+- **System architecture** — Interactive diagrams walking through the Linux character device driver path, the FreeRTOS multi-sensor surveillance flow, and direct register-level STM32 peripheral access.
+- **Technical skills** — Platforms, protocols, kernel tools, languages, and debugging workflows grouped by area.
+- **Experience** — My work as an Embedded Systems Engineer at Bitsilica Pvt Ltd (June 2025 – October 2026, Hyderabad).
+- **Projects** — Notes and architecture breakdowns for three projects: custom Linux 6.8.0 kernel compilation with an RTC character driver, a FreeRTOS multi-sensor surveillance system on STM32L476RG, and bare-metal GPIO/SPI/UART drivers with SD card CSV logging on STM32.
+- **Education & leadership** — B.Tech in Computer Science and Engineering from PACE Institute of Technology and Sciences (May 2025, 8.63 / 10) and my term as Chair of the ACM Student Chapter.
+- **Contact** — Direct email, phone, links, and a working contact form (with a `mailto:` fallback if form delivery is ever unavailable).
 
-## Overview
+## Built with
 
-- **About & Engineering Profile**: Bare-metal firmware, FreeRTOS multitasking, and Linux Kernel 6.x character device driver development across STM32, LPC2148, and ESP32 platforms.
-- **Interactive Architecture Explorer**: Layer-by-layer breakdown of the Linux character device driver stack, FreeRTOS multi-task surveillance architecture, and STM32 ARM Cortex-M bus/register structure.
-- **Technical Skills**: Organized across Embedded Platforms, Embedded Linux, Linux Driver Development, Linux Kernel Skills, Firmware & RTOS, Communication Protocols, Programming Languages, Development Tools, Debugging & Validation, and Operating Systems.
-- **Experience & Projects**: Professional experience at **Bitsilica Pvt Ltd** and featured projects covering custom Linux 6.8.0 kernel & RTC character driver development, an STM32L476RG FreeRTOS multi-sensor surveillance system, and bare-metal STM32 GPIO/SPI/UART drivers with SD card CSV logging.
-- **Education & Leadership**: B.Tech in Computer Science and Engineering (PACE Institute of Technology and Sciences) and leadership as Chair of the ACM Student Chapter.
-- **Resume & Contact**: Direct PDF resume download and EmailJS-powered contact form with a `mailto:` fallback.
+- React 18 and Vite
+- Tailwind CSS and Framer Motion
+- Wouter for client-side routing
+- Lucide icons
+- EmailJS for contact form delivery
+- GitHub Pages for hosting
 
-## Tech Stack
+It supports both dark and light themes and follows your system preference on first load.
 
-- **Frontend**: React 18, Vite, Tailwind CSS, Framer Motion, Wouter, Lucide Icons
-- **Contact**: EmailJS (`@emailjs/browser`)
-- **Hosting**: GitHub Pages (`gh-pages`)
-
-## Running Locally
+## Run it locally
 
 ```bash
 git clone https://github.com/hemu-madu/Hemanth-Madu-Portfolio.git
@@ -32,17 +34,19 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5000` in your browser.
+Then open `http://localhost:5000`.
 
-## Building & Deploying
+## Build and deploy
 
 ```bash
 npm run build:client
-npx gh-pages -d dist
+node ./node_modules/gh-pages/bin/gh-pages.js -d dist
 ```
+
+Pushes to `main` are also wired to GitHub Actions (`.github/workflows/deploy.yml`).
 
 ## Contact
 
-- **Email**: [hemanthmadu6454@gmail.com](mailto:hemanthmadu6454@gmail.com)
-- **LinkedIn**: [linkedin.com/in/hemanth-madu](https://www.linkedin.com/in/hemanth-madu)
-- **GitHub**: [github.com/hemu-madu](https://github.com/hemu-madu)
+- Email: [hemanthmadu6454@gmail.com](mailto:hemanthmadu6454@gmail.com)
+- LinkedIn: [linkedin.com/in/hemanth-madu](https://www.linkedin.com/in/hemanth-madu)
+- GitHub: [github.com/hemu-madu](https://github.com/hemu-madu)
