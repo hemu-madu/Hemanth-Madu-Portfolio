@@ -1,130 +1,89 @@
-import { motion } from "framer-motion";
-import { Link } from "wouter";
-import { Activity, CheckCircle2, ArrowRight, Download, Cpu } from "lucide-react";
-import { experience, personalInfo, getAssetPath } from "@/lib/data";
+import { Download } from "lucide-react";
+import { experience, getAssetPath } from "@/lib/data";
 
 export default function ExperiencePage() {
   const resumeUrl = getAssetPath("Hemanth_Madu_Resume.pdf");
 
   return (
-    <div className="py-12 bg-background min-h-screen">
-      <div className="page-container">
-        {/* Header */}
-        <div className="mb-12">
-          <span className="section-eyebrow">
-            <Activity className="w-3.5 h-3.5" />
-            Work Experience
-          </span>
-          <h1 className="section-title">
-            Professional <span className="gradient-text-cyan">Experience</span>
+    <div className="bg-background min-h-screen">
+      <div className="page-container section-padding space-y-12">
+        <div className="space-y-2">
+          <span className="section-index">Experience</span>
+          <h1 className="font-heading text-3xl sm:text-4xl font-medium text-foreground tracking-[-0.025em]">
+            Work experience
           </h1>
-          <div className="w-12 h-1 bg-primary rounded-full mb-4" />
           <p className="section-desc">
-            Hands-on firmware, peripheral driver, and RTOS engineering experience.
+            Hands-on firmware, peripheral driver, and RTOS engineering work.
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto space-y-8 mb-16">
+        <div className="divide-y divide-border border-t border-border pt-8">
           {experience.map((exp) => (
-            <div key={exp.id} className="hw-card p-6 sm:p-8 relative">
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-border mb-6">
-                <div className="flex items-start gap-4">
-                  {exp.logo && (
-                    <div className="w-14 h-14 rounded-xl bg-surface border border-border flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
-                      <img
-                        src={exp.logo}
-                        alt={exp.logoAlt || exp.company}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          e.currentTarget.style.display = "none";
-                        }}
-                      />
-                    </div>
-                  )}
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <h2 className="text-xl font-bold text-foreground">{exp.role}</h2>
-                      <span className="register-badge">{exp.type}</span>
-                    </div>
-                    <p className="text-base font-semibold text-primary">{exp.company}</p>
-                    <p className="font-mono text-xs text-muted-foreground mt-1">
-                      {exp.period} &bull; {exp.location}
-                    </p>
+            <div key={exp.id} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-4 space-y-4">
+                {exp.logo && (
+                  <div className="w-16 h-16 rounded-xl border border-border bg-card overflow-hidden">
+                    <img
+                      src={exp.logo}
+                      alt={exp.logoAlt || exp.company}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
                   </div>
-                </div>
-
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 font-mono text-xs self-start">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  Embedded Firmware
+                )}
+                <div className="space-y-1">
+                  <h2 className="text-xl font-medium text-foreground">{exp.company}</h2>
+                  <p className="text-sm text-primary font-medium">{exp.role}</p>
+                  <p className="font-mono text-xs text-muted-foreground tabular-nums pt-1">
+                    {exp.period}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {exp.location} · {exp.employmentType}
+                  </p>
                 </div>
               </div>
 
-              {/* Summary */}
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
-                {exp.summary}
-              </p>
-
-              {/* Responsibilities */}
-              <div className="space-y-3 mb-6">
-                <h3 className="font-mono text-xs font-bold text-foreground uppercase tracking-wider">
-                  Core Responsibilities &amp; Outcomes
-                </h3>
-                <ul className="grid grid-cols-1 gap-2.5">
-                  {exp.responsibilities.map((r, rIdx) => (
-                    <li key={rIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      <span>{r}</span>
+              <div className="lg:col-span-8 space-y-5">
+                <p className="text-base text-foreground-secondary leading-relaxed">
+                  {exp.summary}
+                </p>
+                <ul className="space-y-2.5">
+                  {exp.responsibilities.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm text-foreground-secondary leading-relaxed">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary/70 shrink-0" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              {/* Accomplishments if present */}
-              {exp.highlights && exp.highlights.length > 0 && (
-                <div className="p-4 rounded-xl bg-surface border border-border mb-6">
-                  <h4 className="font-mono text-xs font-bold text-primary uppercase tracking-wider mb-2">
-                    Key Highlights &amp; Accomplishments
-                  </h4>
-                  <ul className="space-y-1.5">
-                    {exp.highlights.map((h, hIdx) => (
-                      <li key={hIdx} className="font-mono text-xs text-foreground flex items-start gap-2">
-                        <span className="text-primary font-bold">&gt;</span>
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {exp.tech.map((item) => (
+                    <span key={item} className="meta-chip">
+                      {item}
+                    </span>
+                  ))}
                 </div>
-              )}
-
-              {/* Tech Stack */}
-              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-border">
-                {exp.tech.map((t) => (
-                  <span key={t} className="hw-tag text-xs font-mono">
-                    {t}
-                  </span>
-                ))}
               </div>
             </div>
           ))}
         </div>
 
-        {/* Action Strip */}
-        <div className="hw-card p-6 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto">
+        <div className="surface-panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold text-foreground">Download Resume</h3>
-            <p className="text-xs text-muted-foreground font-mono mt-0.5">
-              View my complete experience, technical skills, and education in PDF format.
+            <h2 className="text-base font-medium text-foreground">Full resume</h2>
+            <p className="text-sm text-foreground-secondary mt-0.5">
+              Download the complete PDF with experience, projects, and education.
             </p>
           </div>
           <a
             href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary font-mono text-xs whitespace-nowrap"
+            className="btn-primary"
           >
-            <Download className="w-4 h-4" />
-            Download Resume.pdf
+            <Download className="w-4 h-4" strokeWidth={1.5} />
+            Download resume
           </a>
         </div>
       </div>

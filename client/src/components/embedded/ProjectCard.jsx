@@ -1,139 +1,103 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Github,
-  Layers,
-  ChevronDown,
-  ChevronUp,
-  Cpu,
-  Terminal,
-  Zap,
-  HardDrive,
-  ShieldCheck,
-  CheckCircle2,
-  X,
-  ExternalLink,
-  Globe,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronUp, Github, Layers, X } from "lucide-react";
 
-export default function ProjectCard({ project, index }) {
+export default function ProjectCard({ project, index = 0 }) {
   const [expanded, setExpanded] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 
-  const getBadgeIcon = (category) => {
-    if (category?.includes("Linux")) return Terminal;
-    if (category?.includes("RTOS")) return Zap;
-    if (category?.includes("Cloud") || category?.includes("Web")) return Globe;
-    return Cpu;
-  };
-
-  const BadgeIcon = getBadgeIcon(project.category);
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setModalOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [modalOpen]);
 
   return (
     <>
       <motion.article
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.45, delay: index * 0.1 }}
-        className="hw-card-hover p-6 sm:p-7 flex flex-col justify-between h-full group"
+        transition={{ duration: 0.32, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+        className="py-8 border-t border-border first:border-t-0 first:pt-0 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8"
       >
-        <div>
-          {/* Project Preview Image if available */}
-          {project.image && (
-            <div className="w-full h-36 rounded-xl bg-surface/60 border border-border/80 overflow-hidden mb-5 p-2 flex items-center justify-center">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
-              />
-            </div>
-          )}
+        {/* Left meta column */}
+        <div className="lg:col-span-3 space-y-2">
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs text-primary tabular-nums">
+              {project.index}
+            </span>
+            <span className="text-xs text-muted-foreground">{project.category}</span>
+          </div>
+          <p className="font-mono text-xs text-foreground-secondary">
+            {project.platform}
+          </p>
+        </div>
 
-          {/* Top Metadata Header */}
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <span className="register-badge flex items-center gap-1.5 font-semibold">
-              <BadgeIcon className="w-3.5 h-3.5 text-primary" />
-              {project.badge}
-            </span>
-            <span className="font-mono text-xs text-muted-foreground px-2 py-0.5 rounded bg-surface border border-border">
-              {project.platform}
-            </span>
+        {/* Main content column */}
+        <div className="lg:col-span-9 space-y-5">
+          <div className="space-y-2">
+            <h3 className="text-xl sm:text-2xl font-medium text-foreground tracking-[-0.015em]">
+              {project.title}
+            </h3>
+            <p className="text-sm sm:text-base text-foreground-secondary leading-relaxed max-w-3xl">
+              {project.summary}
+            </p>
           </div>
 
-          {/* Project Title & Tagline */}
-          <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-            {project.title}
-          </h3>
-          <p className="font-mono text-xs text-primary/90 mb-4 leading-relaxed">
-            {project.tagline}
-          </p>
+          <div className="space-y-2">
+            <ul className="space-y-2">
+              {(expanded ? project.highlights : project.highlights.slice(0, 3)).map((item, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-3 text-sm text-foreground-secondary leading-relaxed"
+                >
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary/70 shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
 
-          {/* Description */}
-          <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-            {project.description}
-          </p>
-
-          {/* Core Highlights List (Collapsed/Expanded) */}
-          <div className="space-y-2 mb-6">
-            <div className="font-mono text-xs font-semibold text-foreground uppercase tracking-wider flex items-center justify-between">
-              <span>Key Highlights</span>
+            {project.highlights.length > 3 && (
               <button
                 type="button"
                 onClick={() => setExpanded(!expanded)}
-                className="text-[11px] text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                className="inline-flex items-center gap-1.5 pt-1 text-xs font-medium text-primary hover:underline cursor-pointer"
               >
                 {expanded ? (
                   <>
-                    <ChevronUp className="w-3 h-3" /> Show less
+                    <ChevronUp className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    Show less
                   </>
                 ) : (
                   <>
-                    <ChevronDown className="w-3 h-3" /> View all ({project.highlights.length})
+                    <ChevronDown className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    Show all {project.highlights.length} details
                   </>
                 )}
               </button>
-            </div>
-
-            <ul className="space-y-2 pt-1">
-              {(expanded ? project.highlights : project.highlights.slice(0, 3)).map(
-                (h, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2.5 text-xs text-muted-foreground leading-relaxed"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                    <span>{h}</span>
-                  </li>
-                )
-              )}
-            </ul>
+            )}
           </div>
-        </div>
 
-        {/* Bottom Actions & Tags */}
-        <div>
-          {/* Tech Tags */}
-          <div className="flex flex-wrap gap-1.5 pt-4 pb-5 border-t border-border">
+          <div className="flex flex-wrap gap-2">
             {project.tags.map((tag) => (
-              <span key={tag} className="hw-tag text-[11px]">
+              <span key={tag} className="meta-chip">
                 {tag}
               </span>
             ))}
           </div>
 
-          {/* Buttons */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-border/80">
+          <div className="flex flex-wrap items-center gap-4 pt-1">
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-primary hover:underline cursor-pointer"
+              className="btn-secondary h-9 px-3.5 text-xs"
             >
-              <Layers className="w-3.5 h-3.5 shrink-0" />
-              <span>View Architecture</span>
+              <Layers className="w-3.5 h-3.5" strokeWidth={1.5} />
+              View architecture
             </button>
 
             {project.githubUrl && (
@@ -141,46 +105,49 @@ export default function ProjectCard({ project, index }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs font-mono text-foreground hover:border-primary/50 hover:text-primary transition-colors self-start sm:self-auto"
-                aria-label={`Source code for ${project.title}`}
+                className="inline-flex items-center gap-1.5 text-sm text-foreground-secondary hover:text-foreground transition-colors"
+                aria-label={`GitHub profile for ${project.title}`}
               >
-                <Github className="w-3.5 h-3.5 shrink-0" />
-                <span>Source</span>
+                <Github className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
               </a>
             )}
           </div>
         </div>
       </motion.article>
 
-      {/* Architecture Deep-Dive Modal */}
+      {/* Architecture Modal */}
       <AnimatePresence>
         {modalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/75 backdrop-blur-md"
+              transition={{ duration: 0.16 }}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
               onClick={() => setModalOpen(false)}
             />
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 16 }}
-              transition={{ type: "spring", stiffness: 350, damping: 30 }}
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-card border border-border rounded-2xl shadow-2xl p-5 sm:p-7 md:p-8 z-10"
+              initial={{ opacity: 0, y: 12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-card border border-border rounded-2xl shadow-overlay p-6 sm:p-8 z-10"
               role="dialog"
               aria-modal="true"
+              aria-label={`${project.title} architecture`}
             >
-              {/* Header */}
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-border mb-6">
-                <div>
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <span className="register-badge">{project.platform}</span>
-                    <span className="font-mono text-xs text-primary">{project.category}</span>
-                  </div>
-                  <h4 className="text-xl font-bold text-foreground">{project.title}</h4>
+              <div className="flex items-start justify-between gap-4 pb-5 border-b border-border mb-6">
+                <div className="space-y-1">
+                  <p className="font-mono text-xs text-primary">
+                    {project.platform}
+                  </p>
+                  <h4 className="text-xl font-medium text-foreground">
+                    {project.title}
+                  </h4>
                 </div>
                 <button
                   type="button"
@@ -188,64 +155,59 @@ export default function ProjectCard({ project, index }) {
                   className="btn-icon shrink-0"
                   aria-label="Close modal"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-5 h-5" strokeWidth={1.5} />
                 </button>
               </div>
 
-              {/* Architecture Stack Layers */}
-              <div className="space-y-4 mb-6">
-                <div className="flex items-center gap-2 text-xs font-mono text-primary font-semibold uppercase tracking-wider">
-                  <Layers className="w-4 h-4" />
-                  <span>{project.architecture.type}</span>
-                </div>
-
-                <div className="space-y-2.5">
-                  {project.architecture.layers.map((layer, lIdx) => (
-                    <div
-                      key={lIdx}
-                      className="p-3 rounded-xl bg-surface border border-border/80 flex items-start gap-3"
+              <div className="space-y-3 mb-6">
+                <p className="text-sm font-medium text-foreground">
+                  {project.architecture.title}
+                </p>
+                <ol className="divide-y divide-border border border-border rounded-xl bg-surface/60">
+                  {project.architecture.layers.map((layer, idx) => (
+                    <li
+                      key={idx}
+                      className="p-3.5 flex items-start gap-3 text-sm text-foreground-secondary"
                     >
-                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 shrink-0">
-                        L{lIdx + 1}
+                      <span className="font-mono text-xs text-primary tabular-nums mt-0.5 shrink-0">
+                        {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <p className="text-xs sm:text-sm text-foreground/90 font-mono leading-relaxed">
-                        {layer}
-                      </p>
-                    </div>
+                      <span className="leading-relaxed">{layer}</span>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </div>
 
-              {/* Detailed Highlights */}
-              <div className="space-y-2 mb-6 pt-4 border-t border-border">
-                <h5 className="font-mono text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                  Implementation Details
-                </h5>
-                <ul className="grid grid-cols-1 gap-2">
-                  {project.highlights.map((h, hIdx) => (
+              <div className="space-y-2.5 pt-5 border-t border-border mb-6">
+                <p className="text-sm font-medium text-foreground">
+                  Implementation notes
+                </p>
+                <ul className="space-y-2">
+                  {project.highlights.map((item, idx) => (
                     <li
-                      key={hIdx}
-                      className="flex items-start gap-2.5 text-xs text-muted-foreground leading-relaxed"
+                      key={idx}
+                      className="flex items-start gap-3 text-sm text-foreground-secondary leading-relaxed"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{h}</span>
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary/70 shrink-0" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Footer */}
-              <div className="flex items-center justify-between pt-4 border-t border-border text-xs font-mono">
-                <span className="text-muted-foreground">Architecture &amp; Key Highlights</span>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
+                <span className="text-xs text-muted-foreground">
+                  Press Esc to close
+                </span>
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary text-xs py-2 px-4"
+                    className="btn-primary h-9 px-4 text-xs"
                   >
-                    <Github className="w-4 h-4" />
-                    View GitHub Repository
+                    <Github className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    Open GitHub
                   </a>
                 )}
               </div>

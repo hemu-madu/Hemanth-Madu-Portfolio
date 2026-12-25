@@ -16,9 +16,17 @@ import ContactPage from "@/pages/ContactPage";
 import NotFound from "@/pages/not-found";
 
 const pageVariants = {
-  initial: { opacity: 0, y: 10 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.3, ease: "easeOut" } },
-  exit: { opacity: 0, y: -6, transition: { duration: 0.18, ease: "easeIn" } },
+  initial: { opacity: 0, y: 8 },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+  },
+  exit: {
+    opacity: 0,
+    y: -4,
+    transition: { duration: 0.16, ease: [0.22, 1, 0.36, 1] },
+  },
 };
 
 function AnimatedRoutes() {
@@ -29,8 +37,7 @@ function AnimatedRoutes() {
       const id = window.location.hash.replace("#", "");
       const el = document.getElementById(id);
       if (el) {
-        const offset = 80;
-        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        const top = el.getBoundingClientRect().top + window.scrollY - 72;
         window.scrollTo({ top, behavior: "smooth" });
         return;
       }
@@ -61,7 +68,7 @@ function AnimatedRoutes() {
   );
 }
 
-function App() {
+export default function App() {
   const base = import.meta.env.PROD
     ? import.meta.env.BASE_URL.replace(/\/$/, "")
     : "";
@@ -80,5 +87,3 @@ function App() {
     </ThemeProvider>
   );
 }
-
-export default App;

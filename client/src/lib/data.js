@@ -4,7 +4,6 @@ import sreeBharathiLogo from "@/assets/sree_bharathi_high_school_logo.jpg";
 import acmLogo from "@/assets/acm_student_chapter_logo.jpg";
 import bitsilicaLogo from "@/assets/bitsilica_logo.png";
 
-// Helper: resolve base URL for public assets
 export const getAssetPath = (path) => {
   const base = import.meta.env.BASE_URL.endsWith("/")
     ? import.meta.env.BASE_URL
@@ -13,176 +12,144 @@ export const getAssetPath = (path) => {
   return `${base}${cleanPath}`;
 };
 
-// =====================
-// PERSONAL INFO (From Resume)
-// =====================
 export const personalInfo = {
   name: "Hemanth Madu",
-  headline: "Embedded Systems Engineer | Embedded Linux | Linux Device Drivers | Firmware Development",
-  roles: [
-    "Embedded Systems Engineer",
-    "Embedded Linux Engineer",
-    "Linux Device Driver Developer",
-    "Firmware Engineer",
-    "RTOS Developer",
+  roleLine: "Embedded Systems Engineer",
+  focusAreas: "Embedded Linux · Linux Device Drivers · FreeRTOS · Bare-Metal Firmware",
+  intro:
+    "I write bare-metal and FreeRTOS firmware for STM32, LPC2148, and ESP32 boards, and build character device drivers on Linux Kernel 6.x. Most of my time goes into getting hardware, interrupts, and software to talk cleanly.",
+  aboutParagraphs: [
+    "I work close to the hardware — configuring peripheral registers directly, coordinating tasks in FreeRTOS, and stepping across the boundary between user space and Linux kernel space.",
+    "At Bitsilica Pvt Ltd, I developed low-level peripheral drivers and application firmware in Embedded C for STM32 and LPC2148 platforms across UART, SPI, I2C, ADC, and GPIO, using interrupts and DMA to keep CPU load down.",
+    "On the Embedded Linux side, I have compiled a custom Linux 6.8.0 kernel with menuconfig, built a software RTC character device driver as a loadable kernel module, exposed device nodes through /dev and sysfs, and traced driver behavior with dmesg and printk.",
   ],
-  tagline:
-    "Embedded Systems Engineer with hands-on experience in bare-metal and RTOS-based firmware development on STM32, LPC2148, and ESP32 platforms, with growing expertise in Embedded Linux and Linux Kernel Development.",
-  about:
-    "Embedded Systems Engineer with hands-on experience in bare-metal and RTOS-based firmware development on STM32, LPC2148, and ESP32 platforms, with growing expertise in Embedded Linux and Linux Kernel Development. Proficient in writing Linux kernel modules, character device drivers, and low-level peripheral drivers (GPIO, UART, SPI, I2C) in Embedded C. Skilled in kernel-space and user-space programming, real-time systems, interrupt-driven design, DMA-based communication, and hardware-software integration. Strong foundation in ARM architecture, debugging using dmesg and printk, and structured validation techniques. Seeking a challenging role in Embedded Software Engineering, Linux Device Driver Development, Firmware Engineering, or Kernel Development where I can contribute to reliable, production-grade embedded solutions.",
+  quickFacts: [
+    { label: "Location", value: "Hyderabad, Telangana" },
+    { label: "Platforms", value: "STM32L476RG, STM32F411RE, LPC2148, ESP32" },
+    { label: "Protocols", value: "UART, SPI, I2C, GPIO" },
+    { label: "OS & RTOS", value: "Ubuntu (Kernel 6.x), FreeRTOS" },
+    { label: "Languages", value: "C (Embedded C), Python, ARM Assembly (basics)" },
+    { label: "Degree", value: "B.Tech CSE, May 2025 (8.63 / 10)" },
+  ],
   email: "hemanthmadu6454@gmail.com",
   phone: "+91 9491142102",
   location: "Hyderabad, Telangana",
   github: "https://github.com/hemu-madu",
   linkedin: "https://www.linkedin.com/in/hemanth-madu",
-  portfolio: "https://hemu-madu.github.io/Hemanth-Madu-Portfolio/",
   resumeUrl: "Hemanth_Madu_Resume.pdf",
 };
 
-// =====================
-// TECHNICAL SKILLS (Exact Categories from Resume)
-// =====================
 export const skillCategories = [
   {
     id: "platforms",
-    label: "Embedded Platforms",
-    icon: "cpu",
-    color: "text-sky-400",
-    bg: "bg-sky-500/10 border-sky-500/20",
+    label: "Embedded platforms",
     skills: [
-      { name: "STM32 (STM32L476RG, STM32F411RE)", icon: null },
-      { name: "LPC2148 (ARM7TDMI)", icon: null },
-      { name: "ESP32", icon: null },
+      { name: "STM32 (STM32L476RG, STM32F411RE)" },
+      { name: "LPC2148 (ARM7TDMI)" },
+      { name: "ESP32" },
       { name: "Arduino", icon: "devicon-arduino-plain" },
     ],
   },
   {
     id: "embedded-linux",
     label: "Embedded Linux",
-    icon: "terminal",
-    color: "text-emerald-400",
-    bg: "bg-emerald-500/10 border-emerald-500/20",
     skills: [
       { name: "Linux Kernel Development", icon: "devicon-linux-plain" },
-      { name: "Kernel Module Programming", icon: null },
-      { name: "Character Device Drivers", icon: null },
-      { name: "Embedded Linux", icon: null },
-      { name: "Buildroot (Basics)", icon: null },
-      { name: "Yocto (Basics)", icon: null },
+      { name: "Kernel Module Programming" },
+      { name: "Character Device Drivers" },
+      { name: "Embedded Linux" },
+      { name: "Buildroot (Basics)" },
+      { name: "Yocto (Basics)" },
     ],
   },
   {
     id: "linux-driver-dev",
-    label: "Linux Driver Development",
-    icon: "layers",
-    color: "text-cyan-400",
-    bg: "bg-cyan-500/10 border-cyan-500/20",
+    label: "Linux driver development",
     skills: [
-      { name: "GPIO Driver", icon: null },
-      { name: "UART Driver", icon: null },
-      { name: "SPI Driver", icon: null },
-      { name: "I2C Driver", icon: null },
-      { name: "Character Device Drivers", icon: null },
-      { name: "Kernel Modules", icon: null },
-      { name: "Kernel Space vs User Space", icon: null },
-      { name: "Device Tree", icon: null },
-      { name: "Makefiles", icon: null },
+      { name: "GPIO Driver" },
+      { name: "UART Driver" },
+      { name: "SPI Driver" },
+      { name: "I2C Driver" },
+      { name: "Character Device Drivers" },
+      { name: "Kernel Modules" },
+      { name: "Kernel Space vs User Space" },
+      { name: "Device Tree" },
+      { name: "Makefiles" },
     ],
   },
   {
     id: "linux-kernel-skills",
-    label: "Linux Kernel Skills",
-    icon: "shield",
-    color: "text-blue-400",
-    bg: "bg-blue-500/10 border-blue-500/20",
+    label: "Linux kernel skills",
     skills: [
-      { name: "Kernel Compilation", icon: null },
-      { name: "Kernel Configuration", icon: null },
-      { name: "Cross-Compilation", icon: null },
-      { name: "Bootloader Basics (U-Boot)", icon: null },
-      { name: "Debugging with dmesg and printk", icon: null },
+      { name: "Kernel Compilation" },
+      { name: "Kernel Configuration" },
+      { name: "Cross-Compilation" },
+      { name: "Bootloader Basics (U-Boot)" },
+      { name: "dmesg & printk Debugging" },
     ],
   },
   {
     id: "firmware-rtos",
     label: "Firmware & RTOS",
-    icon: "zap",
-    color: "text-amber-400",
-    bg: "bg-amber-500/10 border-amber-500/20",
     skills: [
-      { name: "Bare-Metal Firmware", icon: null },
-      { name: "FreeRTOS", icon: null },
-      { name: "Task Scheduling", icon: null },
-      { name: "Queues & Mutexes", icon: null },
-      { name: "Semaphores", icon: null },
-      { name: "Context Switching", icon: null },
-      { name: "Interrupt-Driven Programming", icon: null },
-      { name: "DMA-Based Communication", icon: null },
-      { name: "Memory Management", icon: null },
+      { name: "Bare-Metal Firmware" },
+      { name: "FreeRTOS" },
+      { name: "Task Scheduling" },
+      { name: "Queues & Mutexes" },
+      { name: "Semaphores" },
+      { name: "Context Switching" },
+      { name: "Interrupt-Driven Programming" },
+      { name: "DMA-Based Communication" },
+      { name: "Memory Management" },
     ],
   },
   {
     id: "protocols",
-    label: "Communication Protocols",
-    icon: "network",
-    color: "text-teal-400",
-    bg: "bg-teal-500/10 border-teal-500/20",
+    label: "Communication protocols",
     skills: [
-      { name: "UART / USART", icon: null },
-      { name: "SPI", icon: null },
-      { name: "I2C", icon: null },
-      { name: "GPIO Interfacing", icon: null },
+      { name: "UART / USART" },
+      { name: "SPI" },
+      { name: "I2C" },
+      { name: "GPIO Interfacing" },
     ],
   },
   {
     id: "languages",
-    label: "Programming Languages",
-    icon: "code",
-    color: "text-indigo-400",
-    bg: "bg-indigo-500/10 border-indigo-500/20",
+    label: "Programming languages",
     skills: [
-      { name: "C (Advanced, Embedded C)", icon: "devicon-c-plain" },
+      { name: "C (Embedded C)", icon: "devicon-c-plain" },
       { name: "Python", icon: "devicon-python-plain" },
-      { name: "ARM Assembly (Basics)", icon: null },
+      { name: "ARM Assembly (Basics)" },
     ],
   },
   {
     id: "dev-tools",
-    label: "Development Tools",
-    icon: "settings",
-    color: "text-rose-400",
-    bg: "bg-rose-500/10 border-rose-500/20",
+    label: "Development tools",
     skills: [
-      { name: "STM32CubeIDE", icon: null },
-      { name: "Keil uVision", icon: null },
+      { name: "STM32CubeIDE" },
+      { name: "Keil uVision" },
       { name: "GCC Toolchain", icon: "devicon-gcc-plain" },
-      { name: "Cross-Compiler (arm-linux-gnueabihf)", icon: null },
+      { name: "Cross-Compiler (arm-linux-gnueabihf)" },
       { name: "Git & GitHub", icon: "devicon-git-plain" },
       { name: "VS Code", icon: "devicon-vscode-plain" },
     ],
   },
   {
     id: "debugging-validation",
-    label: "Debugging & Validation",
-    icon: "search",
-    color: "text-violet-400",
-    bg: "bg-violet-500/10 border-violet-500/20",
+    label: "Debugging & validation",
     skills: [
-      { name: "dmesg", icon: null },
-      { name: "printk", icon: null },
-      { name: "RealTerm", icon: null },
-      { name: "GDB", icon: null },
-      { name: "Breakpoints", icon: null },
-      { name: "Register-Level Inspection", icon: null },
-      { name: "Watch Windows", icon: null },
+      { name: "dmesg" },
+      { name: "printk" },
+      { name: "RealTerm" },
+      { name: "GDB" },
+      { name: "Breakpoints" },
+      { name: "Register-Level Inspection" },
+      { name: "Watch Windows" },
     ],
   },
   {
     id: "operating-systems",
-    label: "Operating Systems",
-    icon: "hard-drive",
-    color: "text-emerald-400",
-    bg: "bg-emerald-500/10 border-emerald-500/20",
+    label: "Operating systems",
     skills: [
       { name: "Linux (Ubuntu, Kernel 6.x)", icon: "devicon-linux-plain" },
       { name: "Windows", icon: "devicon-windows8-original" },
@@ -190,21 +157,18 @@ export const skillCategories = [
   },
 ];
 
-// =====================
-// PROFESSIONAL EXPERIENCE (From Resume)
-// =====================
 export const experience = [
   {
     id: "bitsilica",
     role: "Embedded Systems Engineer",
     company: "Bitsilica Pvt Ltd",
-    type: "Full-Time Engineering",
+    employmentType: "Full-time",
     period: "June 2025 – October 2026",
     location: "Hyderabad, Telangana",
     logo: bitsilicaLogo,
     logoAlt: "Bitsilica Pvt Ltd",
     summary:
-      "Developed low-level peripheral drivers and application-level firmware for STM32 and LPC2148 platforms using Embedded C, implementing DMA and interrupt-driven communication, FreeRTOS multitasking, and structured hardware validation.",
+      "Built low-level peripheral drivers and application firmware in Embedded C for STM32 and LPC2148 platforms, pairing DMA and interrupt-driven I/O with FreeRTOS multitasking and hardware validation.",
     responsibilities: [
       "Developed low-level peripheral drivers and application-level firmware for STM32 and LPC2148 platforms using Embedded C.",
       "Configured and validated microcontroller peripherals including UART, SPI, I2C, ADC, and GPIO via register-level programming and HAL.",
@@ -229,37 +193,26 @@ export const experience = [
       "RealTerm",
       "HAL",
     ],
-    highlights: [
-      "Implemented DMA-based and interrupt-driven communication mechanisms, reducing CPU overhead and improving data throughput.",
-      "Designed and integrated FreeRTOS-based multitasking applications with task scheduling, queue management, and synchronization primitives.",
-      "Diagnosed and resolved communication failures using serial terminals (RealTerm) and register inspection.",
-    ],
   },
 ];
 
-// =====================
-// PROJECTS (From Resume)
-// =====================
 export const projects = [
-  // 1. Linux Device Driver Development and Custom Kernel Compilation
   {
     id: "linux-device-driver",
+    index: "01",
     title: "Linux Device Driver Development and Custom Kernel Compilation",
-    platform: "Ubuntu | Kernel 6.8.0",
-    badge: "Linux Kernel & Drivers",
-    category: "Linux Kernel & Drivers",
-    tagline: "Custom Linux kernel build with loadable RTC character device driver and sysfs interface",
-    description:
-      "Compiled and configured a custom Linux kernel (6.8.0) for an ARM-based embedded platform, including menuconfig-based kernel configuration and Makefile-driven build. Developed a software Real-Time Clock (RTC) character device driver as a Linux kernel module, implementing open, read, write, and ioctl operations in kernel space.",
-    image: null,
+    platform: "Ubuntu · Kernel 6.8.0",
+    category: "Linux kernel",
+    summary:
+      "Compiled a custom Linux 6.8.0 kernel for an ARM-based platform and wrote a software Real-Time Clock (RTC) character device driver as a loadable kernel module with full /dev and sysfs integration.",
     architecture: {
-      type: "Kernel Space <-> User Space Interfacing",
+      title: "Kernel space to user space path",
       layers: [
-        "User Space: Test C application calling open(), read(), write(), ioctl() on /dev/rtc_dev0",
-        "VFS Layer: Virtual File System routing system calls to character driver file_operations",
-        "Device Driver: cdev registration, dynamic chrdev_region, copy_to_user / copy_from_user",
-        "Kernel Infrastructure: sysfs class_create(), device_create() for automatic /dev node generation",
-        "Hardware Emulation / Timing: RTC register simulation, mutex locking, dmesg logging",
+        "User space: C test app calling open(), read(), write(), and ioctl() on /dev/rtc_dev0",
+        "VFS layer: Routes system calls to the driver's file_operations callbacks",
+        "Character driver: cdev registration, dynamic device numbers, copy_to_user and copy_from_user",
+        "sysfs & /dev: class_create() and device_create() using the Linux 6.4+ API signature",
+        "Tracing: Module load/unload lifecycle checked through dmesg and printk logs",
       ],
     },
     highlights: [
@@ -268,42 +221,35 @@ export const projects = [
       "Registered the character device driver with the kernel using dynamic device number allocation and sysfs class integration, enabling user-space access via /dev.",
       "Implemented and loaded/unloaded kernel modules dynamically; validated driver behavior using dmesg log inspection and printk-based kernel tracing.",
       "Resolved gcc-12 compatibility issues, kernel header flag conflicts, and API changes introduced in Linux kernel 6.4+ (class_create() signature update).",
-      "Gained hands-on understanding of kernel space vs user space boundaries, character device registration, and Linux driver lifecycle management.",
+      "Built practical familiarity with kernel space vs user space boundaries, character device registration, and Linux driver lifecycle management.",
     ],
     tags: [
-      "Ubuntu",
       "Linux Kernel 6.8.0",
-      "Character Device Driver",
-      "Kernel Module (LKM)",
+      "Character Driver",
+      "LKM",
       "sysfs & /dev",
       "ioctl",
       "dmesg & printk",
-      "ARM Platform",
       "Makefiles",
     ],
     githubUrl: "https://github.com/hemu-madu",
-    demoUrl: null,
   },
-
-  // 2. Smart RTOS-Based Multi-Sensor Surveillance System
   {
     id: "rtos-surveillance-system",
+    index: "02",
     title: "Smart RTOS-Based Multi-Sensor Surveillance System",
-    platform: "STM32L476RG | FreeRTOS",
-    badge: "RTOS Firmware & Sensors",
-    category: "RTOS Firmware",
-    tagline: "Deterministic multi-tasking surveillance firmware with sensor fusion, SPI flash logging, and ESP32 telemetry",
-    description:
-      "Architected and implemented a real-time office security system integrating IR motion, microwave radar, BME280 environmental, and OPT3001 ambient light sensors on STM32L476RG.",
-    image: null,
+    platform: "STM32L476RG · FreeRTOS",
+    category: "RTOS firmware",
+    summary:
+      "Real-time security node running FreeRTOS on STM32L476RG, combining motion, radar, environmental, and light sensors with W25Q SPI flash logging and ESP32 Wi-Fi/Bluetooth alert forwarding.",
     architecture: {
-      type: "FreeRTOS Multi-Task Preemptive Architecture",
+      title: "FreeRTOS task and interrupt flow",
       layers: [
-        "Hardware Layer: STM32L476RG, IR motion, Microwave Radar, BME280 (I2C), OPT3001 (I2C), W25Q Flash (SPI), ESP32 (UART)",
-        "Hardware Interrupts: EXTI lines for low-latency motion event response with debounce and priority ISR",
-        "FreeRTOS Tasks: Multi-sensor acquisition task, Motion alert task, Flash logging task, Wireless telemetry task",
-        "FreeRTOS Synchronization: Queues, counting semaphores, and mutexes ensuring deterministic data acquisition",
-        "External Interface: ESP32 UART-bridged WiFi/Bluetooth co-processor for wireless alert transmission",
+        "Sensors & peripherals: IR motion, microwave radar, BME280 (I2C), OPT3001 (I2C), W25Q flash (SPI), ESP32 (UART)",
+        "Interrupts: Priority-based EXTI handlers with debouncing for fast motion response",
+        "Tasks: Sensor acquisition, motion alert handling, flash logging, and wireless alert tasks",
+        "IPC & locking: Queues, counting semaphores, and mutexes coordinating shared I2C/SPI buses",
+        "Wireless bridge: ESP32 UART link with filtering to strip boot-log noise",
       ],
     },
     highlights: [
@@ -317,38 +263,30 @@ export const projects = [
     tags: [
       "STM32L476RG",
       "FreeRTOS",
-      "Task Scheduling",
-      "Queues & Semaphores",
-      "Mutexes",
+      "Queues & Mutexes",
       "BME280 (I2C)",
       "OPT3001 (I2C)",
       "W25Q Flash (SPI)",
       "ESP32 (UART)",
-      "RealTerm",
     ],
     githubUrl: "https://github.com/hemu-madu",
-    demoUrl: null,
   },
-
-  // 3. STM32-Based Low-Level Driver Development and SD Card Temperature Logger
   {
     id: "stm32-sdcard-logger",
+    index: "03",
     title: "STM32-Based Low-Level Driver Development and SD Card Temperature Logger",
-    platform: "STM32 | Bare-Metal",
-    badge: "Bare-Metal Driver Architecture",
-    category: "Bare-Metal Drivers",
-    tagline: "Register-level peripheral drivers (GPIO, SPI, UART) with SPI-mode SD Card CSV data logging",
-    description:
-      "Designed and implemented bare-metal peripheral drivers for GPIO, SPI, and UART from scratch in Embedded C without HAL abstraction, targeting full register-level control.",
-    image: null,
+    platform: "STM32 · Bare-Metal",
+    category: "Bare-metal",
+    summary:
+      "Register-level GPIO, SPI, and UART drivers written from scratch in Embedded C without HAL, paired with a custom SPI-mode SD card logger storing timestamped temperature records in CSV format.",
     architecture: {
-      type: "Register-Level Modular Bare-Metal Architecture",
+      title: "Layered bare-metal driver structure",
       layers: [
-        "Memory Map: Direct struct pointer access to RCC, GPIOx, SPIx, USARTx peripheral registers",
-        "Low-Level Drivers: GPIO pin configuration (push-pull, alternate function, pull-up), SPI master mode, USART Tx/Rx",
-        "Protocol Stack: Custom SPI-mode SD card interface for block read/write and CMD protocol execution",
-        "Application Layer: CSV formatted temperature data logging with interrupt-driven button handling",
-        "Validation: RealTerm serial stream inspection and continuous real-time data logging sessions",
+        "Register layer: Direct struct-pointer access to RCC, GPIOx, SPIx, and USARTx registers",
+        "Peripheral drivers: Push-pull/alternate-function GPIO, SPI master, and UART Tx/Rx drivers",
+        "Storage protocol: Custom SPI-mode SD card initialization and block read/write routines",
+        "Application layer: CSV temperature logging with interrupt-driven button retrieval",
+        "Debugging: Continuous serial logging checked over RealTerm",
       ],
     },
     highlights: [
@@ -362,179 +300,158 @@ export const projects = [
       "STM32",
       "Bare-Metal",
       "Embedded C",
-      "Register-Level Control",
-      "GPIO Driver",
-      "SPI Driver",
-      "UART Driver",
-      "SD Card SPI Protocol",
+      "GPIO / SPI / UART",
+      "SD Card (SPI)",
       "CSV Logging",
       "RealTerm",
     ],
     githubUrl: "https://github.com/hemu-madu",
-    demoUrl: null,
   },
 ];
 
-// =====================
-// ARCHITECTURE MODELS (For Interactive Engineering Visualizer)
-// =====================
 export const architectureModels = [
   {
     id: "linux-kernel",
-    title: "Linux Character Device Driver Stack",
-    subtitle: "User-to-Hardware Control Flow in Linux 6.8",
+    label: "Linux char driver",
+    title: "Linux character device driver stack",
+    subtitle: "Ubuntu · Kernel 6.8.0",
     description:
-      "Shows how a user-space C application interacts with a character device driver across system calls, VFS dispatch, and kernel memory boundaries.",
+      "How a user-space C test program crosses the syscall boundary, moves through VFS dispatch, and talks to a custom RTC character device module.",
     nodes: [
       {
-        layer: "User Space",
-        tag: "Ring 3",
+        layer: "User space",
+        context: "Application",
         items: [
-          { name: "C Application", desc: "Calls open(), read(), write(), ioctl() on /dev/rtc_dev0" },
-          { name: "glibc Wrapper", desc: "Maps user library function to architecture syscall trap (svc / sysenter)" },
+          { name: "C test application", desc: "Calls open(), read(), write(), and ioctl() on /dev/rtc_dev0" },
+          { name: "glibc wrapper", desc: "Maps library calls into system call traps" },
         ],
-        accent: "border-sky-500/40 bg-sky-500/5",
       },
       {
-        layer: "Kernel Space - Subsystem",
-        tag: "Ring 0",
+        layer: "Kernel subsystem",
+        context: "Syscall / VFS",
         items: [
-          { name: "System Call Handler", desc: "Validates user pointer arguments, transitions context" },
-          { name: "Virtual File System (VFS)", desc: "Resolves inode, extracts file descriptor, calls f_op methods" },
+          { name: "System call handler", desc: "Validates pointers and switches into kernel context" },
+          { name: "Virtual File System", desc: "Resolves inode and invokes file_operations callbacks" },
         ],
-        accent: "border-blue-500/40 bg-blue-500/5",
       },
       {
-        layer: "Kernel Space - Driver Core",
-        tag: "Module",
+        layer: "Character driver module",
+        context: "LKM",
         items: [
-          { name: "Character Driver (cdev)", desc: "Implements file_operations struct: .open, .read, .write, .unlocked_ioctl" },
-          { name: "Memory Interfacing", desc: "copy_to_user(), copy_from_user(), mutex lock protection" },
-          { name: "sysfs & udev", desc: "class_create(), device_create() for automatic /dev node registration" },
+          { name: "cdev & file_operations", desc: "Implements .open, .read, .write, and .unlocked_ioctl" },
+          { name: "Safe user copies", desc: "copy_to_user() and copy_from_user() with mutex protection" },
+          { name: "sysfs & /dev", desc: "class_create() and device_create() register the device node" },
         ],
-        accent: "border-cyan-500/40 bg-cyan-500/5",
       },
       {
-        layer: "Hardware / Bus",
-        tag: "Physical",
+        layer: "Hardware & tracing",
+        context: "Runtime",
         items: [
-          { name: "MMIO / Registers", desc: "ioremap(), base address offsets, volatile register reads/writes" },
-          { name: "Peripheral Hardware", desc: "RTC, GPIO, I2C, SPI controller hardware" },
+          { name: "Register / RTC logic", desc: "Manages simulated RTC state across driver calls" },
+          { name: "dmesg & printk", desc: "Captures module init, ioctl, and exit logs" },
         ],
-        accent: "border-emerald-500/40 bg-emerald-500/5",
       },
     ],
   },
   {
     id: "freertos-stack",
-    title: "FreeRTOS Preemptive Multi-Task Architecture",
-    subtitle: "Multi-Sensor Surveillance Firmware (STM32L476RG)",
+    label: "FreeRTOS tasks",
+    title: "FreeRTOS multi-task surveillance flow",
+    subtitle: "STM32L476RG · FreeRTOS",
     description:
-      "Maps how external motion interrupts (EXTI) wake high-priority FreeRTOS tasks and share I2C/SPI peripherals safely via mutexes and queues.",
+      "How EXTI motion interrupts wake high-priority FreeRTOS tasks while mutexes and queues coordinate shared I2C, SPI, and UART hardware.",
     nodes: [
       {
-        layer: "Hardware Interrupts (ISRs)",
-        tag: "Fast Context",
+        layer: "Hardware interrupts",
+        context: "ISR context",
         items: [
-          { name: "PIR / Radar EXTI", desc: "External interrupt triggers on motion edge; minimal latency ISR" },
-          { name: "xSemaphoreGiveFromISR", desc: "Unblocks alert task immediately without scheduler delay" },
+          { name: "IR / radar EXTI", desc: "Triggers on motion edge with debounced priority ISR" },
+          { name: "xSemaphoreGiveFromISR", desc: "Signals the waiting alert task immediately" },
         ],
-        accent: "border-amber-500/40 bg-amber-500/5",
       },
       {
-        layer: "High-Priority RTOS Tasks",
-        tag: "Priority 3-4",
+        layer: "Sensor & alert tasks",
+        context: "High priority",
         items: [
-          { name: "MotionAlertTask", desc: "Blocks on semaphore; immediately logs timestamp and sounds alert" },
-          { name: "SensorAcqTask", desc: "Periodic task sampling BME280 & OPT3001 over I2C bus" },
+          { name: "Motion alert task", desc: "Unblocks on semaphore to handle detected events" },
+          { name: "Sensor acquisition task", desc: "Reads BME280 and OPT3001 data over I2C" },
         ],
-        accent: "border-emerald-500/40 bg-emerald-500/5",
       },
       {
-        layer: "Synchronization & IPC",
-        tag: "Kernel IPC",
+        layer: "Synchronization",
+        context: "Kernel IPC",
         items: [
-          { name: "I2C Bus Mutex", desc: "Prevents race conditions when multiple tasks query shared sensors" },
-          { name: "Sensor Message Queue", desc: "Batches sensor readings into structured packets for logging" },
+          { name: "Bus mutexes", desc: "Prevents concurrent collisions on shared I2C and SPI buses" },
+          { name: "Message queues", desc: "Passes structured sensor packets between tasks" },
         ],
-        accent: "border-teal-500/40 bg-teal-500/5",
       },
       {
-        layer: "Low-Priority / I/O Tasks",
-        tag: "Priority 1-2",
+        layer: "Storage & alerts",
+        context: "I/O tasks",
         items: [
-          { name: "FlashLoggerTask", desc: "Reads queue and burns records into SPI W25Q NOR flash" },
-          { name: "ESP32CommsTask", desc: "Pushes telemetry packets via UART to ESP32 gateway" },
+          { name: "W25Q flash logger", desc: "Writes event and sensor records over SPI" },
+          { name: "ESP32 UART bridge", desc: "Filters boot noise and forwards wireless alerts" },
         ],
-        accent: "border-blue-500/40 bg-blue-500/5",
       },
     ],
   },
   {
     id: "baremetal-bus",
-    title: "STM32 ARM Cortex-M Bus & Driver Architecture",
-    subtitle: "Register-Level Peripheral Access (Bare-Metal)",
+    label: "STM32 bare-metal",
+    title: "STM32 register-level driver layout",
+    subtitle: "ARM Cortex-M · No HAL",
     description:
-      "Outlines direct register-level peripheral configuration across AHB and APB buses for GPIO, SPI, and UART without HAL overhead.",
+      "Direct register access from the Cortex-M core through the AHB and APB buses down to GPIO pins, SPI-mode SD storage, and UART logs.",
     nodes: [
       {
-        layer: "ARM Cortex-M Core",
-        tag: "Processor",
+        layer: "ARM Cortex-M core",
+        context: "Processor",
         items: [
-          { name: "CPU & NVIC", desc: "Nested Vectored Interrupt Controller managing prioritized peripheral interrupts" },
-          { name: "SysTick Timer", desc: "Deterministic system heartbeat for delay and timestamping" },
+          { name: "CPU & NVIC", desc: "Dispatches prioritized button and peripheral interrupts" },
+          { name: "SysTick / timing", desc: "Drives timing and periodic sampling intervals" },
         ],
-        accent: "border-indigo-500/40 bg-indigo-500/5",
       },
       {
-        layer: "Bus Matrix (AHB / APB)",
-        tag: "Interconnect",
+        layer: "Bus matrix",
+        context: "AHB / APB",
         items: [
-          { name: "AHB Bus Matrix", desc: "Connects core to high-speed GPIO ports A, B, C" },
-          { name: "APB1 / APB2 Buses", desc: "Bridges SPI, USART, and I2C peripherals through bus prescalers" },
+          { name: "AHB bus", desc: "Connects the core to GPIO ports A, B, and C" },
+          { name: "APB1 / APB2 buses", desc: "Feeds SPI and USART peripherals through prescalers" },
         ],
-        accent: "border-sky-500/40 bg-sky-500/5",
       },
       {
-        layer: "Register Manipulation",
-        tag: "Direct Structs",
+        layer: "Direct registers",
+        context: "Struct pointers",
         items: [
-          { name: "Clock Gate (RCC)", desc: "Enable clock in RCC before register access" },
-          { name: "Pin Configuration", desc: "MODER (Mode), OTYPER (Output), OSPEEDR (Speed), PUPDR (Pull-up/down)" },
-          { name: "Control Registers", desc: "SPIx_CR1 (Baud, Master, CPOL/CPHA, SPE), USARTx_CR1, USARTx_BRR" },
+          { name: "RCC clock gating", desc: "Enables peripheral clocks before register configuration" },
+          { name: "GPIO configuration", desc: "Sets MODER, OTYPER, OSPEEDR, and PUPDR bits" },
+          { name: "SPI & UART control", desc: "Configures CR1, BRR, and status flags directly" },
         ],
-        accent: "border-cyan-500/40 bg-cyan-500/5",
       },
       {
-        layer: "External Hardware Devices",
-        tag: "Physical",
+        layer: "External devices",
+        context: "Hardware",
         items: [
-          { name: "SD Card (SPI Mode)", desc: "CS, SCK, MOSI, MISO lines running custom SPI protocol" },
-          { name: "Host PC / RealTerm", desc: "115200 baud UART serial terminal for live CSV logging" },
+          { name: "SD card (SPI mode)", desc: "Persists temperature records in CSV format" },
+          { name: "RealTerm over UART", desc: "Streams stored logs on demand when button is pressed" },
         ],
-        accent: "border-emerald-500/40 bg-emerald-500/5",
       },
     ],
   },
 ];
 
-// =====================
-// EDUCATION (Exact from Resume, Matching Logo Names)
-// =====================
 export const education = [
   {
     id: "btech",
-    degree: "Bachelor of Technology (B.Tech) – Computer Science and Engineering",
-    field: "Computer Science and Engineering",
-    institution: "PACE Institute of Technology and Sciences, Ongole",
+    degree: "Bachelor of Technology (B.Tech) — Computer Science and Engineering",
+    institution: "PACE Institute of Technology and Sciences",
     location: "Ongole, Andhra Pradesh",
     period: "2021 – 2025",
-    score: "CGPA: 8.63 / 10",
-    graduated: "Graduated: May 2025",
+    score: "CGPA 8.63 / 10",
     logo: paceLogo,
     logoAlt: "PACE Institute of Technology and Sciences",
     highlights: [
-      "Bachelor of Technology (B.Tech) in Computer Science and Engineering with CGPA: 8.63 / 10, graduated May 2025.",
+      "Graduated May 2025 with a CGPA of 8.63 / 10.",
       "Core coursework in Operating Systems, Computer Architecture, Data Structures, Algorithms, Computer Networks, and DBMS.",
       "Elected Chair of the ACM Student Chapter, organizing workshops on C programming, data structures, core CS concepts, and technical competitions.",
     ],
@@ -542,82 +459,63 @@ export const education = [
   {
     id: "intermediate",
     degree: "Intermediate (MPC)",
-    field: "Mathematics, Physics, Chemistry",
-    institution: "Sri Chaitanya Junior College, Eluru",
+    institution: "Sri Chaitanya Junior College",
     location: "Eluru, Andhra Pradesh",
     period: "2019 – 2021",
-    score: "Percentage: 78.9%",
-    graduated: "Graduated: 2021",
+    score: "78.9%",
     logo: srichaitanyaLogo,
     logoAlt: "Sri Chaitanya Junior College",
     highlights: [
-      "Strong foundation in Advanced Physics (Mechanics, Electromagnetism, Semiconductor Electronics) and Mathematics.",
-      "Scored 78.9% (789/1000 marks) under Andhra Pradesh State Board curriculum.",
+      "Studied Mathematics, Physics (Mechanics, Electromagnetism, Semiconductor Electronics), and Chemistry.",
+      "Scored 78.9% (789 / 1000) under the Andhra Pradesh State Board.",
     ],
   },
   {
     id: "ssc",
     degree: "Secondary School Certificate (SSC)",
-    field: "General Secondary Curriculum",
-    institution: "Sri Bharathi High School, Eluru",
+    institution: "Sri Bharathi High School",
     location: "Eluru, Andhra Pradesh",
     period: "2018 – 2019",
-    score: "GPA: 9.2 / 10 (92%)",
-    graduated: "Completed: 2019",
+    score: "GPA 9.2 / 10",
     logo: sreeBharathiLogo,
     logoAlt: "Sri Bharathi High School",
     highlights: [
-      "Achieved 92% (GPA 9.2 / 10) in Secondary School Board Examinations.",
+      "Scored 92% (GPA 9.2 / 10) in Secondary School Board examinations.",
     ],
   },
 ];
 
-// =====================
-// CERTIFICATIONS
-// =====================
 export const certifications = [
   {
     id: "iot-nptel",
     title: "Introduction to Internet of Things",
     issuer: "NPTEL (IIT Program)",
-    date: "Certified",
-    description:
-      "Embedded architecture, communication protocols, real-time operating systems (RTOS), and IoT network deployment.",
-    badge: "Embedded & RTOS",
-    logo: null,
+    topic: "Embedded & RTOS",
   },
   {
     id: "pcap-python",
     title: "PCAP: Programming Essentials in Python",
     issuer: "Cisco",
-    date: "Certified",
-    description:
-      "Structured programming, testing utilities, automation scripts, and object-oriented Python design.",
-    badge: "Programming & Automation",
-    logo: null,
+    topic: "Python",
   },
 ];
 
-// =====================
-// LEADERSHIP EXPERIENCE (Exact from Resume, Matching Logo Names)
-// =====================
 export const leadership = [
   {
     id: "acm-chair",
-    title: "Chair – ACM Student Chapter",
-    organization: "ACM Student Chapter",
-    parentOrg: "Association for Computing Machinery (ACM)",
+    title: "Chair — ACM Student Chapter",
+    organization: "Association for Computing Machinery (ACM)",
     institution: "PACE Institute of Technology and Sciences, Ongole",
     membershipId: "8730306",
     period: "2021 – 2025",
     logo: acmLogo,
     logoAlt: "ACM Student Chapter",
     summary:
-      "Led coding workshops, mentored junior students, and organized technical challenges and peer-learning sessions on C programming, data structures, and core computer science concepts for 50+ student members.",
+      "Ran hands-on coding sessions and mentored junior students in C programming, data structures, and core computer science fundamentals.",
     responsibilities: [
       "Led coding workshops and knowledge-sharing sessions on C programming, data structures, and core computer science concepts for 50+ student members.",
       "Mentored junior students in problem-solving, programming fundamentals, and debugging through hands-on coding activities.",
-      "Organized technical events, coding challenges, and peer-learning sessions while coordinating student teams to encourage collaboration and practical learning.",
+      "Organized technical events, coding challenges, and peer-learning sessions while coordinating student teams.",
     ],
   },
 ];

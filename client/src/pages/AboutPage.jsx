@@ -1,185 +1,94 @@
-import { motion } from "framer-motion";
-import { Link } from "wouter";
+import { Download } from "lucide-react";
 import {
-  Cpu,
-  GraduationCap,
-  Users,
-  Award,
-  CheckCircle2,
-  Download,
-  Mail,
-  MapPin,
-  Phone,
-  ArrowRight,
-} from "lucide-react";
-import {
-  personalInfo,
-  education,
   certifications,
-  leadership,
+  education,
   getAssetPath,
+  leadership,
+  personalInfo,
 } from "@/lib/data";
 
 export default function AboutPage() {
   const resumeUrl = getAssetPath("Hemanth_Madu_Resume.pdf");
 
   return (
-    <div className="py-12 bg-background min-h-screen">
-      <div className="page-container space-y-16">
-        {/* Header with Profile DP */}
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-          <div className="relative shrink-0">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-3xl p-1 bg-gradient-to-tr from-primary to-accent shadow-xl shadow-primary/20">
-              <img
-                src={getAssetPath("hemanth-profile.jpg")}
-                alt="Hemanth Madu"
-                className="w-full h-full object-cover rounded-[22px]"
-              />
-            </div>
-            <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-background" />
-          </div>
-          <div className="flex-1 text-center sm:text-left">
-            <span className="section-eyebrow">
-              <Cpu className="w-3.5 h-3.5" />
-              01 / About Me
-            </span>
-            <h1 className="section-title">
-              About <span className="gradient-text-cyan">Hemanth Madu</span>
-            </h1>
-            <div className="w-12 h-1 bg-primary rounded-full mb-4 mx-auto sm:mx-0" />
-            <p className="section-desc">{personalInfo.about}</p>
-          </div>
-        </div>
-
-        {/* Bio & Silicon Specs */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7 space-y-4 text-muted-foreground text-sm sm:text-base leading-relaxed">
-            <div className="hw-card p-6 sm:p-8 space-y-4">
-              <h2 className="text-xl font-bold text-foreground">
-                Embedded Systems &amp; Firmware Development
-              </h2>
-              <p>
-                As an Embedded Systems Engineer, I enjoy writing reliable code that interacts closely with hardware. I build bare-metal and RTOS-based firmware for ARM Cortex-M (STM32) and ARM7 (LPC2148) platforms, including modular register-level peripheral drivers for UART, SPI, I2C, and ADC.
-              </p>
-              <p>
-                In Embedded Linux, I work across kernel space and user space &mdash; compiling custom Linux 6.x kernels, writing loadable kernel modules (LKMs) and character device drivers, and setting up dynamic major/minor allocation with udev-compatible sysfs device nodes.
-              </p>
-              <p>
-                I focus on predictable real-time behavior, safe multitasking using FreeRTOS queues, mutexes, and semaphores, and interrupt- or DMA-driven I/O to keep CPU overhead low.
+    <div className="bg-background min-h-screen">
+      <div className="page-container section-padding space-y-16">
+        {/* Intro */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="space-y-2">
+              <span className="section-index">About</span>
+              <h1 className="font-heading text-3xl sm:text-4xl font-medium text-foreground tracking-[-0.025em]">
+                {personalInfo.name}
+              </h1>
+              <p className="text-base text-primary font-medium">
+                {personalInfo.roleLine}
               </p>
             </div>
-          </div>
 
-          <div className="lg:col-span-5 space-y-4">
-            <div className="hw-card p-6 space-y-3 font-mono text-xs">
-              <div className="flex items-center justify-between pb-3 border-b border-border">
-                <span className="font-bold text-foreground">AT A GLANCE</span>
-                <span className="text-primary text-[11px]">EMBEDDED &bull; LINUX</span>
-              </div>
-              <div className="p-3 rounded-xl bg-surface border border-border flex items-center justify-between">
-                <span className="text-muted-foreground">Platforms:</span>
-                <span className="text-foreground font-semibold">STM32, LPC2148, ESP32</span>
-              </div>
-              <div className="p-3 rounded-xl bg-surface border border-border flex items-center justify-between">
-                <span className="text-muted-foreground">Firmware:</span>
-                <span className="text-foreground font-semibold">Bare-Metal C &bull; FreeRTOS</span>
-              </div>
-              <div className="p-3 rounded-xl bg-surface border border-border flex items-center justify-between">
-                <span className="text-muted-foreground">Kernel:</span>
-                <span className="text-foreground font-semibold">Linux 6.8 &bull; Char Drivers</span>
-              </div>
-              <div className="p-3 rounded-xl bg-surface border border-border flex items-center justify-between">
-                <span className="text-muted-foreground">Toolchains:</span>
-                <span className="text-foreground font-semibold">GCC ARM, STM32CubeIDE</span>
-              </div>
-              <div className="pt-2">
-                <a
-                  href={resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary w-full justify-center font-mono text-xs py-2.5"
-                >
-                  <Download className="w-4 h-4" />
-                  Download Resume.pdf
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Education & ACM Leadership */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-6 border-t border-border">
-          {/* Education */}
-          <div className="lg:col-span-6 space-y-6">
-            <div>
-              <span className="section-eyebrow">
-                <GraduationCap className="w-3.5 h-3.5" />
-                02 / Education
-              </span>
-              <h2 className="text-2xl font-bold text-foreground">Education</h2>
-            </div>
-
-            <div className="space-y-4">
-              {education.map((edu) => (
-                <div key={edu.id} className="hw-card p-6">
-                  <div className="flex items-start gap-4 mb-3">
-                    {edu.logo && (
-                      <div className="w-12 h-12 rounded-xl border border-border bg-white flex items-center justify-center shrink-0 overflow-hidden p-1 shadow-sm">
-                        <img
-                          src={edu.logo}
-                          alt={edu.logoAlt || edu.institution}
-                          className="w-full h-full object-contain"
-                          onError={(e) => {
-                            e.currentTarget.style.display = "none";
-                          }}
-                        />
-                      </div>
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                        <h3 className="text-base font-bold text-foreground">{edu.degree}</h3>
-                        <span className="register-badge">{edu.score}</span>
-                      </div>
-                      <p className="text-sm font-semibold text-primary">{edu.institution}</p>
-                      <p className="font-mono text-xs text-muted-foreground mt-1">
-                        {edu.period} &bull; {edu.location}
-                      </p>
-                    </div>
-                  </div>
-
-                  {edu.highlights.length > 0 && (
-                    <ul className="mt-4 pt-4 border-t border-border space-y-1.5">
-                      {edu.highlights.map((h, hIdx) => (
-                        <li key={hIdx} className="flex items-start gap-2 text-xs text-muted-foreground">
-                          <span className="text-primary font-mono">&gt;</span>
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+            <div className="space-y-4 text-base text-foreground-secondary leading-relaxed">
+              {personalInfo.aboutParagraphs.map((para, idx) => (
+                <p key={idx}>{para}</p>
               ))}
             </div>
+
+            <div className="pt-2">
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                <Download className="w-4 h-4" strokeWidth={1.5} />
+                Download resume
+              </a>
+            </div>
           </div>
 
-          {/* ACM Leadership */}
-          <div className="lg:col-span-6 space-y-6">
-            <div>
-              <span className="section-eyebrow">
-                <Users className="w-3.5 h-3.5" />
-                03 / Leadership &amp; Community
-              </span>
-              <h2 className="text-2xl font-bold text-foreground">ACM Student Chapter</h2>
-            </div>
+          <div className="lg:col-span-5 space-y-6">
+            <figure className="surface-panel p-2 max-w-[320px]">
+              <div className="aspect-[4/4.4] w-full overflow-hidden rounded-lg bg-surface">
+                <img
+                  src={getAssetPath("hemanth-profile.jpg")}
+                  alt="Portrait of Hemanth Madu"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </figure>
 
-            {leadership.map((item) => (
-              <div key={item.id} className="hw-card p-6">
-                <div className="flex items-start gap-4 mb-4">
-                  {item.logo && (
-                    <div className="w-12 h-12 rounded-xl border border-border bg-white flex items-center justify-center shrink-0 overflow-hidden p-1 shadow-sm">
+            <div className="surface-panel p-6">
+              <h2 className="text-sm font-medium text-foreground pb-3 border-b border-border">
+                Summary
+              </h2>
+              <dl className="divide-y divide-border">
+                {personalInfo.quickFacts.map((fact) => (
+                  <div key={fact.label} className="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 text-sm">
+                    <dt className="sm:col-span-4 text-muted-foreground">{fact.label}</dt>
+                    <dd className="sm:col-span-8 text-foreground sm:text-right tabular-nums">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        {/* Education & Leadership */}
+        <div
+          id="education"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-12 border-t border-border items-start"
+        >
+          <div className="lg:col-span-7 space-y-6">
+            <h2 className="section-title">Education</h2>
+            <div className="divide-y divide-border border-y border-border">
+              {education.map((edu) => (
+                <div key={edu.id} className="py-6 flex items-start gap-4">
+                  {edu.logo && (
+                    <div className="w-12 h-12 rounded-lg border border-border bg-white flex items-center justify-center shrink-0 overflow-hidden p-1">
                       <img
-                        src={item.logo}
-                        alt={item.logoAlt || item.organization}
+                        src={edu.logo}
+                        alt={edu.logoAlt || edu.institution}
                         className="w-full h-full object-contain"
                         onError={(e) => {
                           e.currentTarget.style.display = "none";
@@ -187,46 +96,47 @@ export default function AboutPage() {
                       />
                     </div>
                   )}
-                  <div>
-                    <h3 className="text-base font-bold text-foreground">{item.title}</h3>
-                    <p className="text-xs font-semibold text-primary">{item.organization}</p>
-                    <p className="font-mono text-xs text-muted-foreground mt-0.5">
-                      {item.period} &bull; Member ID: {item.membershipId}
+                  <div className="flex-1 min-w-0 space-y-2">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                      <h3 className="text-base font-medium text-foreground">
+                        {edu.degree}
+                      </h3>
+                      <span className="font-mono text-xs text-primary tabular-nums shrink-0">
+                        {edu.score}
+                      </span>
+                    </div>
+                    <p className="text-sm text-foreground-secondary">
+                      {edu.institution} · {edu.location}
                     </p>
+                    <p className="font-mono text-xs text-muted-foreground tabular-nums">
+                      {edu.period}
+                    </p>
+                    {edu.highlights.length > 0 && (
+                      <ul className="space-y-1.5 pt-2">
+                        {edu.highlights.map((item, idx) => (
+                          <li key={idx} className="text-sm text-foreground-secondary leading-relaxed">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
 
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
-                  {item.summary}
-                </p>
-
-                <ul className="space-y-1.5 pt-3 border-t border-border">
-                  {item.responsibilities.map((r, rIdx) => (
-                    <li key={rIdx} className="flex items-start gap-2 text-xs text-muted-foreground">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                      <span>{r}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            {/* Certifications Box */}
-            <div className="hw-card p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <Award className="w-4 h-4 text-primary" />
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
-                  Certifications
-                </span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {certifications.map((c) => (
-                  <div key={c.id} className="p-3 rounded-xl bg-surface border border-border text-xs flex items-center gap-3">
-                    {c.logo && (
-                      <div className="w-9 h-9 rounded-lg bg-white border border-border flex items-center justify-center shrink-0 overflow-hidden p-1 shadow-sm">
+          <div className="lg:col-span-5 space-y-10">
+            <div className="space-y-6">
+              <h2 className="section-title">Leadership</h2>
+              {leadership.map((item) => (
+                <div key={item.id} className="surface-panel p-6 space-y-4">
+                  <div className="flex items-start gap-3.5">
+                    {item.logo && (
+                      <div className="w-12 h-12 rounded-lg border border-border bg-white flex items-center justify-center shrink-0 overflow-hidden p-1">
                         <img
-                          src={c.logo}
-                          alt={c.logoAlt || c.issuer}
+                          src={item.logo}
+                          alt={item.logoAlt || item.organization}
                           className="w-full h-full object-contain"
                           onError={(e) => {
                             e.currentTarget.style.display = "none";
@@ -235,13 +145,47 @@ export default function AboutPage() {
                       </div>
                     )}
                     <div>
-                      <div className="font-bold text-foreground mb-0.5">{c.title}</div>
-                      <div className="text-primary font-mono text-[11px]">{c.issuer}</div>
-                      <div className="text-[10px] text-muted-foreground mt-0.5">{c.badge}</div>
+                      <h3 className="text-base font-medium text-foreground">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-foreground-secondary mt-0.5">
+                        {item.organization}
+                      </p>
+                      <p className="font-mono text-xs text-muted-foreground tabular-nums mt-0.5">
+                        {item.period} · ID {item.membershipId}
+                      </p>
                     </div>
                   </div>
+                  <p className="text-sm text-foreground-secondary leading-relaxed">
+                    {item.summary}
+                  </p>
+                  <ul className="space-y-2 pt-3 border-t border-border">
+                    {item.responsibilities.map((entry, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-foreground-secondary leading-relaxed">
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary/70 shrink-0" />
+                        <span>{entry}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="text-base font-medium text-foreground">Certifications</h3>
+              <ul className="divide-y divide-border border-y border-border">
+                {certifications.map((cert) => (
+                  <li key={cert.id} className="py-3.5 flex items-baseline justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-medium text-foreground">{cert.title}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{cert.issuer}</p>
+                    </div>
+                    <span className="font-mono text-xs text-muted-foreground shrink-0">
+                      {cert.topic}
+                    </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>

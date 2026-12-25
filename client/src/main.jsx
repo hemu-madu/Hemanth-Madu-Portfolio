@@ -4,23 +4,13 @@ import "./index.css";
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
-  console.error("Could not find the website container! The website cannot start.");
   const errorElement = document.createElement("div");
-  errorElement.style.padding = "20px";
-  errorElement.style.fontFamily = "Arial, sans-serif";
-  errorElement.style.color = "white";
-  errorElement.style.backgroundColor = "black";
-  errorElement.textContent = "Could not load the website. Please refresh the page.";
+  errorElement.style.padding = "24px";
+  errorElement.style.fontFamily = "'IBM Plex Sans', sans-serif";
+  errorElement.style.color = "#efeae0";
+  errorElement.style.backgroundColor = "#151413";
+  errorElement.textContent = "Could not load the portfolio. Please refresh the page.";
   document.body.appendChild(errorElement);
 } else {
-  try {
-    const root = createRoot(rootElement);
-    root.render(<App />);
-    console.log("Website loaded successfully!");
-  } catch (error) {
-    console.error("Failed to load the website:", error);
-    rootElement.innerHTML = `<div style="padding: 20px; font-family: Arial, sans-serif; color: white; background-color: black;">
-      Something went wrong while loading the website. Please try refreshing the page.
-    </div>`;
-  }
+  createRoot(rootElement).render(<App />);
 }

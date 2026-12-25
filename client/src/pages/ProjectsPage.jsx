@@ -1,105 +1,94 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Link } from "wouter";
-import { HardDrive, Github, ArrowRight } from "lucide-react";
-import { projects, personalInfo } from "@/lib/data";
+import { ArrowUpRight, Github } from "lucide-react";
+import { personalInfo, projects } from "@/lib/data";
 import ProjectCard from "@/components/embedded/ProjectCard";
+import { cn } from "@/lib/utils";
+
+const CATEGORIES = ["All", "Linux kernel", "RTOS firmware", "Bare-metal"];
 
 export default function ProjectsPage() {
-  const [projectCategory, setProjectCategory] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const filteredProjects =
-    projectCategory === "all"
+  const visibleProjects =
+    selectedCategory === "All"
       ? projects
-      : projects.filter((p) => p.category === projectCategory);
+      : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <div className="py-12 bg-background min-h-screen">
-      <div className="page-container">
-        {/* Header */}
-        <div className="mb-8">
-          <span className="section-eyebrow">
-            <HardDrive className="w-3.5 h-3.5" />
-            Featured Work
-          </span>
-          <h1 className="section-title">
-            Featured <span className="gradient-text-cyan">Projects</span>
-          </h1>
-          <div className="w-12 h-1 bg-primary rounded-full mb-4" />
-          <p className="section-desc">
-            Selected projects across Linux device drivers, FreeRTOS surveillance firmware, and bare-metal STM32 drivers.
-          </p>
+    <div className="bg-background min-h-screen">
+      <div className="page-container section-padding space-y-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <span className="section-index">Projects</span>
+            <h1 className="font-heading text-3xl sm:text-4xl font-medium text-foreground tracking-[-0.025em]">
+              Selected projects
+            </h1>
+            <p className="section-desc">
+              Linux device drivers, FreeRTOS multitasking firmware, and bare-metal STM32 register-level drivers.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filter projects"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border md:border-b-0"
+          >
+            {CATEGORIES.map((category) => {
+              const count =
+                category === "All"
+                  ? projects.length
+                  : projects.filter((p) => p.category === category).length;
+              const active = selectedCategory === category;
+
+              return (
+                <button
+                  key={category}
+                  role="tab"
+                  type="button"
+                  aria-selected={active}
+                  onClick={() => setSelectedCategory(category)}
+                  className={cn(
+                    "relative pb-2 text-sm cursor-pointer transition-colors whitespace-nowrap",
+                    active
+                      ? "text-foreground font-medium"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {category}{" "}
+                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                    {count}
+                  </span>
+                  {active && (
+                    <span className="absolute inset-x-0 bottom-0 h-[2px] bg-primary" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2 mb-8 pb-4 border-b border-border/80">
-          <button
-            type="button"
-            onClick={() => setProjectCategory("all")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer ${
-              projectCategory === "all"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "bg-surface border border-border text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            All Projects ({projects.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setProjectCategory("Linux Kernel & Drivers")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer ${
-              projectCategory === "Linux Kernel & Drivers"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "bg-surface border border-border text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Linux Kernel &amp; Drivers ({projects.filter((p) => p.category === "Linux Kernel & Drivers").length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setProjectCategory("RTOS Firmware")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer ${
-              projectCategory === "RTOS Firmware"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "bg-surface border border-border text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            RTOS Firmware ({projects.filter((p) => p.category === "RTOS Firmware").length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setProjectCategory("Bare-Metal Drivers")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer ${
-              projectCategory === "Bare-Metal Drivers"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "bg-surface border border-border text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Bare-Metal Drivers ({projects.filter((p) => p.category === "Bare-Metal Drivers").length})
-          </button>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch mb-16">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+        <div className="border-t border-border">
+          {visibleProjects.map((project, idx) => (
+            <ProjectCard key={project.id} project={project} index={idx} />
           ))}
         </div>
 
-        {/* GitHub Repositories Strip */}
-        <div className="hw-card p-8 text-center max-w-2xl mx-auto">
-          <h3 className="text-xl font-bold text-foreground mb-2">Explore Source Repositories</h3>
-          <p className="text-xs text-muted-foreground font-mono mb-6 leading-relaxed">
-            All codebases, architectures, Makefiles, and test applications are maintained on GitHub.
-          </p>
+        <div className="surface-panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-base font-medium text-foreground">More on GitHub</h2>
+            <p className="text-sm text-foreground-secondary mt-0.5">
+              Browse source repositories, Makefiles, and firmware experiments.
+            </p>
+          </div>
           <a
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-outline font-mono text-xs inline-flex"
+            className="btn-secondary"
           >
-            <Github className="w-4 h-4 text-primary" />
-            <span>github.com/hemu-madu</span>
+            <Github className="w-4 h-4" strokeWidth={1.5} />
+            github.com/hemu-madu
+            <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
           </a>
         </div>
       </div>
